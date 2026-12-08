@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
+import CareerTimeline from '../components/CareerTimeline.astro';
 ---
 <Base ogType="profile">
   <script type="application/ld+json" slot="head" is:inline>
@@ -34,8 +35,8 @@ import Video from '../components/Video.astro';
   <nav slot="nav" class="toc" aria-label="Sections">
     <ul>
       <li><a href="#about">About</a></li>
+      <li><a href="#timeline">Timeline</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#more">More</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -64,6 +65,11 @@ import Video from '../components/Video.astro';
         Contact: <a href="mailto:thomas.moulard@gmail.com">thomas.moulard@gmail.com</a>
         · <a href="https://www.linkedin.com/in/moulard">LinkedIn</a>
       </p>
+    </section>
+
+    <section id="timeline" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">Timeline</h2>
+      <CareerTimeline />
     </section>
 
     <section id="experience" aria-labelledby="experience-title">
@@ -159,7 +165,9 @@ import Video from '../components/Video.astro';
             <h3>Postdoctoral Researcher (JSPS Postdoctoral Fellowship)</h3>
             <p class="org"><a href="https://www.aist.go.jp/index_en.html"><abbr title="National Institute of Advanced Industrial Science and Technology / 産業技術総合研究所">AIST</abbr></a>, JRL · Tsukuba, Japan</p>
             <p><em>Themes:</em> walking assistive device, exoskeleton,
-              numerical optimization (RobOptim).</p>
+              numerical optimization.</p>
+            <p><em>Software:</em> <a href="https://github.com/roboptim">RobOptim</a>,
+              a numerical optimization framework for robotics.</p>
             <p><em>With:</em> Eiichi Yoshida, Abderrahmane Kheddar.</p>
           </div>
         </li>
@@ -176,6 +184,8 @@ import Video from '../components/Video.astro';
               work as a postdoctoral researcher at AIST in Japan.</p>
             <p><em>Themes:</em> trajectory execution on the HRP-2 humanoid robot,
               robotics architecture, computer vision.</p>
+            <p><em>Software:</em> ROS contributor and evangelist (ROS@LAAS,
+              ROS REP 120).</p>
             <p><em>With:</em> Florent Lamiraux, Olivier Stasse, Nicolas Mansard,
               Éric Marchand, Claire Dune, Nicolas Perrin, Duong Dang,
               Antonio El-Khoury, Léo Baudouin.</p>
@@ -210,29 +220,8 @@ import Video from '../components/Video.astro';
       </ul>
     </section>
 
-    <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects and software</h2>
-      <ul>
-        <li><a href="https://github.com/roboptim">RobOptim</a>:
-          numerical optimization for robotics.</li>
-        <li>ROS contributor and evangelist during my research years
-          (ROS@LAAS, ROS REP 120).</li>
-      </ul>
-
-      <h3>Patents</h3>
-      <ul class="refs">
-        <li>
-          <cite>Heterogenous robot fleet manager</cite>
-          <span class="authors">G. D. Ghare, E. D. Anderson, B. Zhu, A. Cantwell, T. A. Moulard,
-            I. Horvath, C. Banthiya, D. Prody.</span>
-          <span class="venue">US Patent 12,124,240 B1, Amazon Technologies, Inc., 2024.</span>
-          <span class="ref-links"><a href="https://patents.google.com/patent/US12124240B1">Google Patents</a></span>
-        </li>
-      </ul>
-    </section>
-
     <section id="publications" aria-labelledby="publications-title">
-      <h2 id="publications-title">Publications</h2>
+      <h2 id="publications-title">Publications and patents</h2>
       <ul class="refs">
         <li>
           <cite>Integration of Non-Inclusive Contacts in Posture Generation</cite>
@@ -312,6 +301,17 @@ import Video from '../components/Video.astro';
         <a href="https://scholar.google.com/citations?user=HDaEXIMAAAAJ">Google Scholar</a>,
         or download the <a href="files/moulard.bib">BibTeX file</a>.
       </p>
+
+      <h3>Patents</h3>
+      <ul class="refs">
+        <li>
+          <cite>Heterogenous robot fleet manager</cite>
+          <span class="authors">G. D. Ghare, E. D. Anderson, B. Zhu, A. Cantwell, T. A. Moulard,
+            I. Horvath, C. Banthiya, D. Prody.</span>
+          <span class="venue">US Patent 12,124,240 B1, Amazon Technologies, Inc., 2024.</span>
+          <span class="ref-links"><a href="https://patents.google.com/patent/US12124240B1">Google Patents</a></span>
+        </li>
+      </ul>
     </section>
 
     <section id="more" aria-labelledby="more-title">

@@ -1,0 +1,178 @@
+---
+// Condensed career chart: one lane per group (industry, research, ...), every
+// span drawn on a shared year axis. Built at build time, no JavaScript.
+// Data: src/data/timeline.ts.
+import { groups, type Item, type Span } from '../data/timeline';
+
+const START_YEAR = 2001;
+const now = new Date();
+const endYear = now.getUTCFullYear() + 1;
+const total = (endYear - START_YEAR) * 12;
+
+const toMonths = (ym: string) => {
+  const [y, m] = ym.split('-').map(Number);
+  return (y - START_YEAR) * 12 + (m - 1);
+};
+const nowMonths = (now.getUTCFullYear() - START_YEAR) * 12 + now.getUTCMonth() + 1;
+const pct = (months: number) => `${((months / total) * 100).toFixed(3)}%`;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmt = (ym: string) => {
+  const [y, m] = ym.split('-').map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
+};
+const range = (s: Span) => `${fmt(s.start)} – ${s.end ? fmt(s.end) : 'present'}`;
+const length = (s: Span) => (s.end ? toMonths(s.end) : nowMonths) - toMonths(s.start);
+
+// Long spans carry their label inside the bar, short ones above it. In the
+// "Based in" lane, short stays are left unlabeled to avoid clutter.
+const bars = (item: Item, lane: string) => {
+  const label = item.short ?? item.name;
+  return item.spans.map((s) => {
+    const months = length(s);
+    const show = lane !== 'location' || months >= 12;
+    const inside = months >= label.length * 2.6 + 5;
+    return {
+      style: `left:${pct(toMonths(s.start))};width:${pct(months)}`,
+      label: show ? label : '',
+      inside,
+      title: `${item.name}${item.detail ? `, ${item.detail}` : ''}: ${range(s)}`,
+    };
+  });
+};
+
+const years = Array.from({ length: endYear - START_YEAR + 1 }, (_, i) => START_YEAR + i)
+  .filter((y) => y % 5 === 0);
+---
+<div class="ct" role="img" aria-label="Career timeline chart. Each role is detailed in the list below.">
+  <div class="ct-inner" aria-hidden="true">
+    <div class="ct-lane ct-axis">
+      <span></span>
+      <div class="ct-track">
+        {years.map((y) => <span class="ct-year" style={`left:${pct((y - START_YEAR) * 12)}`}>{y}</span>)}
+      </div>
+    </div>
+    {groups.map((group) => (
+      <div class={`ct-lane ct-${group.id}`}>
+        <span class="ct-name">{group.title}</span>
+        <div class="ct-track">
+          {years.map((y) => <span class="ct-grid" style={`left:${pct((y - START_YEAR) * 12)}`}></span>)}
+          {group.items.flatMap((item) => bars(item, group.id)).map((b) => (
+            <span class:list={['ct-bar', { 'ct-out': !b.inside }]} style={b.style} title={b.title}>
+              {b.label && <span class="ct-label">{b.label}</span>}
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .ct {
+    --c-industry: var(--accent);
+    --c-research: #d97706;
+    --c-education: #4f6bbd;
+    --c-community: #8b8f97;
+    --c-location: #9aa8a5;
+    overflow-x: auto;
+    margin: 0.5rem 0 0;
+    scrollbar-width: thin;
+    /* When the chart scrolls (phones), start scrolled to the recent years. */
+    direction: rtl;
+  }
+  .ct-inner { direction: ltr; }
+  @media (prefers-color-scheme: dark) {
+    .ct {
+      --c-research: #f0a43a;
+      --c-education: #8ea6f0;
+      --c-community: #8b949e;
+      --c-location: #55625f;
+    }
+  }
+  .ct-industry { --c: var(--c-industry); }
+  .ct-research { --c: var(--c-research); }
+  .ct-education { --c: var(--c-education); }
+  .ct-community { --c: var(--c-community); }
+  .ct-location { --c: var(--c-location); }
+
+  /* Keeps labels readable on phones: the chart scrolls sideways instead. */
+  .ct-inner { min-width: 52rem; }
+
+  .ct-lane {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: end;
+    height: 2.6rem;
+  }
+  .ct-name {
+    /* Lane names stay in view while the chart scrolls on phones. */
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    align-self: stretch;
+    display: flex;
+    align-items: flex-end;
+    background: var(--bg);
+    padding-bottom: 0.15rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .ct-track { position: relative; height: 100%; }
+
+  .ct-axis { height: 1.6rem; }
+  .ct-axis > span { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+  .ct-axis .ct-track { border-bottom: 1px solid var(--border); }
+  .ct-year {
+    position: absolute;
+    bottom: 0.3rem;
+    translate: -50% 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+  .ct-grid {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px dashed var(--border);
+  }
+
+  .ct-bar {
+    position: absolute;
+    bottom: 0.15rem;
+    height: 1.15rem;
+    min-width: 5px;
+    border-radius: 999px;
+    background: var(--c);
+  }
+  .ct-label {
+    position: absolute;
+    inset: 0 auto 0 0.5rem;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .ct-community .ct-label,
+  .ct-location .ct-label { color: var(--text); }
+  @media (prefers-color-scheme: dark) {
+    .ct-label { color: var(--bg); }
+    .ct-location .ct-label { color: var(--text); }
+  }
+  .ct-out .ct-label {
+    inset: auto auto calc(100% + 0.15rem) 0;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  @media (forced-colors: active) {
+    .ct-bar { background: CanvasText; }
+  }
+</style>
