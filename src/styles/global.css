@@ -504,8 +504,6 @@ main > section:first-child h2 { margin-top: 2rem; }
   .home .timeline > li { grid-template-columns: 12rem 1fr; }
 }
 
-/* Full-width inner pages (timeline) */
-body:has(.tl) > * { max-width: 100rem; padding-inline: clamp(1.25rem, 4vw, 5rem); }
 
 /* Footer */
 .site-footer {

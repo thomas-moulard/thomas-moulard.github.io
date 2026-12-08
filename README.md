@@ -15,7 +15,7 @@ npm run build    # writes the static site to dist/
 ## Where things are
 
 - `src/pages/index.astro`: the home page (bio, experience, publications).
-- `src/pages/timeline.astro` and `src/data/timeline.ts`: the career timeline chart and its data.
+- `src/components/CareerTimeline.astro` and `src/data/timeline.ts`: the career timeline chart on the home page and its data. `/timeline/` and `/timeline.html` redirect to it.
 - `src/layouts/Base.astro`: shared `<head>` (meta and Open Graph tags), header and footer.
 - `src/styles/global.css`: all styling; light and dark themes follow the OS setting.
 - `src/content/blog/`: blog posts in Markdown.
