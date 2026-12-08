@@ -8,3 +8,10 @@ export const AVATAR = '/avatar.jpg';
 export const AVATAR_SMALL = '/avatar-240.jpg';
 /** 1200x630 link preview image, served from public/. */
 export const OG_IMAGE = '/og-image.jpg';
+/**
+ * Search engine ownership tokens, only needed if a meta tag is used to verify
+ * the site (a DNS TXT record works without them). Paste the content="..."
+ * value each tool gives you; leave empty to emit no tag.
+ */
+export const GOOGLE_SITE_VERIFICATION = '';
+export const BING_SITE_VERIFICATION = '';

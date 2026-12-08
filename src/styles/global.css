@@ -11,7 +11,7 @@
   --text: #1a1d1c;
   --muted: #5a6361;
   --border: #dfe3e1;
-  --accent: #0b7a6f;
+  --accent: #0a766b; /* 4.5:1 on --tag-bg (WCAG AA) */
   --accent-hover: #075e55;
   --tag-bg: #e6eeec;
   --dots: #c9d0ce;

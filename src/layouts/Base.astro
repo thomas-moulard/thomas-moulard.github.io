@@ -6,7 +6,10 @@ import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
-import { SITE_TITLE, SITE_ROLE, SITE_DESCRIPTION, AVATAR_SMALL, OG_IMAGE } from '../consts';
+import {
+  SITE_TITLE, SITE_ROLE, SITE_DESCRIPTION, AVATAR_SMALL, OG_IMAGE,
+  GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION,
+} from '../consts';
 import { getPosts } from '../posts';
 
 interface Props {
@@ -60,6 +63,8 @@ const isHome = Astro.url.pathname === '/';
   {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()}>}
   <meta name="twitter:card" content="summary_large_image">
   {noindex && <meta name="robots" content="noindex">}
+  {isHome && GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION}>}
+  {isHome && BING_SITE_VERIFICATION && <meta name="msvalidate.01" content={BING_SITE_VERIFICATION}>}
   <slot name="head" />
 </head>
 <body class={isHome ? 'home' : undefined}>

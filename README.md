@@ -10,7 +10,11 @@ deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to
 npm install
 npm run dev      # http://localhost:4321, live reload
 npm run build    # writes the static site to dist/
+npm run a11y     # accessibility check of dist/ (axe-core, WCAG 2.1 AA, light and dark)
 ```
+
+`npm run a11y` needs Chromium: run `npx playwright install chromium` once, or
+point `CHROMIUM_PATH` at an installed one. CI runs it on every push.
 
 ## Where things are
 

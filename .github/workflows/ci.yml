@@ -1,12 +1,13 @@
 name: Build check
 
-# Builds the site on pull requests and on pushes to branches other than
-# master (master is already built by deploy.yml), so a broken build is
-# caught before it reaches the live site.
+# Builds the site and runs the accessibility check (axe-core, WCAG 2.1 AA,
+# light and dark mode) on every push and pull request. On master this runs
+# alongside deploy.yml: it does not block the deploy, but a failure shows on
+# the commit and in the run summary.
 on:
   pull_request:
   push:
-    branches-ignore: [master]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,3 +23,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Accessibility check
+        run: npm run a11y
