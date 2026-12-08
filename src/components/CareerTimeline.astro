@@ -71,7 +71,7 @@ const years = Array.from({ length: endYear - START_YEAR + 1 }, (_, i) => START_Y
 <style>
   .ct {
     --c-industry: var(--accent);
-    --c-research: #d97706;
+    --c-research: #b45309; /* white labels need 4.5:1 */
     --c-education: #4f6bbd;
     --c-community: #8b8f97;
     --c-location: #9aa8a5;
@@ -164,6 +164,7 @@ const years = Array.from({ length: endYear - START_YEAR + 1 }, (_, i) => START_Y
   .ct-location .ct-label { color: var(--text); }
   @media (prefers-color-scheme: dark) {
     .ct-label { color: var(--bg); }
+    .ct-community .ct-label { color: var(--bg); }
     .ct-location .ct-label { color: var(--text); }
   }
   .ct-out .ct-label {
