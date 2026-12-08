@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import { SITE_TITLE, SITE_DESCRIPTION, AVATAR } from '../consts';
+import { getPosts } from '../posts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: 'website' | 'profile' | 'article';
+  publishedTime?: Date;
+}
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  ogType = 'website',
+  publishedTime,
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = `${AVATAR}?s=400`;
+const hasBlog = (await getPosts()).length > 0;
+const isHome = Astro.url.pathname === '/';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <meta name="author" content="Thomas Moulard">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  {hasBlog && <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} blog`} href="/rss.xml">}
+
+  <meta property="og:type" content={ogType}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:site_name" content={SITE_TITLE}>
+  <meta property="og:title" content={title ?? SITE_TITLE}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:alt" content="Portrait of Thomas Moulard">
+  {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()}>}
+  <meta name="twitter:card" content="summary">
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {isHome ? (
+    <header class="site-header">
+      <img class="avatar" src={`${AVATAR}?s=240`} width="120" height="120" alt="Portrait of Thomas Moulard">
+      <div>
+        <h1>Thomas Moulard</h1>
+        <p class="tagline">Engineering leader. Simulation, autonomous vehicles and robotics.</p>
+        <p class="location">San Francisco Bay Area</p>
+        <ul class="links" aria-label="Profiles">
+          <li><a href="https://www.linkedin.com/in/moulard">LinkedIn</a></li>
+          <li><a href="https://github.com/thomas-moulard">GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?user=HDaEXIMAAAAJ">Google Scholar</a></li>
+          <li><a href="https://www.facebook.com/thomas.moulard">Facebook</a></li>
+          {hasBlog && <li><a href="/blog/">Blog</a></li>}
+        </ul>
+      </div>
+    </header>
+  ) : (
+    <header class="site-header compact">
+      <a class="home" href="/">
+        <img class="avatar" src={`${AVATAR}?s=96`} width="40" height="40" alt="">
+        <span>Thomas Moulard</span>
+      </a>
+      <nav aria-label="Site">
+        <ul class="links">
+          <li><a href="/">About</a></li>
+          {hasBlog && <li><a href="/blog/">Blog</a></li>}
+        </ul>
+      </nav>
+    </header>
+  )}
+
+  <slot name="nav" />
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <p>© {new Date().getFullYear()} Thomas Moulard</p>
+  </footer>
+</body>
+</html>
