@@ -144,6 +144,7 @@ strong { font-weight: 650; }
   color: var(--text);
   font-weight: 650;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 @media (max-width: 560px) {
@@ -360,6 +361,9 @@ main > section:first-child h2 { margin-top: 2rem; }
   .home .timeline > li { grid-template-columns: 12rem 1fr; }
   .home .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 75%; }
 }
+
+/* Full-width inner pages (timeline) */
+body:has(.tl) > * { max-width: 100rem; padding-inline: clamp(1.25rem, 4vw, 5rem); }
 
 /* Footer */
 .site-footer {

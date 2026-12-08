@@ -1,0 +1,182 @@
+---
+import Base from '../layouts/Base.astro';
+import { groups, type Span } from '../data/timeline';
+
+const now = new Date();
+const START_YEAR = 2001;
+const endYear = now.getUTCFullYear() + 1;
+const total = (endYear - START_YEAR) * 12;
+
+const toMonths = (ym: string) => {
+  const [y, m] = ym.split('-').map(Number);
+  return (y - START_YEAR) * 12 + (m - 1);
+};
+const nowMonths = (now.getUTCFullYear() - START_YEAR) * 12 + now.getUTCMonth() + 1;
+const pct = (months: number) => `${((months / total) * 100).toFixed(3)}%`;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmt = (ym: string) => {
+  const [y, m] = ym.split('-').map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
+};
+const range = (s: Span) => `${fmt(s.start)} – ${s.end ? fmt(s.end) : 'present'}`;
+const bar = (s: Span) => {
+  const a = toMonths(s.start);
+  const b = s.end ? toMonths(s.end) : nowMonths;
+  return `left:${pct(a)};width:${pct(b - a)}`;
+};
+
+const years = Array.from({ length: endYear - START_YEAR + 1 }, (_, i) => START_YEAR + i);
+const gridStyle = `--year-width:${(100 / (endYear - START_YEAR)).toFixed(4)}%`;
+---
+<Base title="Career timeline" description="Timeline of Thomas Moulard's career: industry roles, research, education and where he has been based.">
+  <section class="tl" aria-labelledby="tl-title">
+    <h1 id="tl-title">Career timeline</h1>
+    <p class="tl-intro">
+      From engineering school in Paris and humanoid robotics research in France and Japan
+      to simulation for autonomous vehicles in the San Francisco Bay Area.
+      Details for each role are on the <a href="/#experience">home page</a>.
+    </p>
+
+    <div class="tl-chart" style={gridStyle}>
+      <div class="tl-row tl-axis" aria-hidden="true">
+        <div></div>
+        <div class="tl-track">
+          {years.map((y) => (
+            <span class:list={['tl-year', { major: y % 5 === 0 }]} style={`left:${pct((y - START_YEAR) * 12)}`}>
+              {y % 5 === 0 && <span>{y}</span>}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {groups.map((group) => (
+        <div class={`tl-group tl-${group.id}`} role="group" aria-labelledby={`tl-${group.id}`}>
+          <h2 id={`tl-${group.id}`}><span class="tl-swatch" aria-hidden="true"></span>{group.title}</h2>
+          <ul>
+            {group.items.map((item) => (
+              <li class="tl-row">
+                <div class="tl-label">
+                  <strong>{item.name}</strong>
+                  {item.detail && <span class="tl-detail">{item.detail}</span>}
+                  <span class="tl-dates">{[...item.spans].sort((a, b) => a.start.localeCompare(b.start)).map(range).join(', ')}</span>
+                </div>
+                <div class="tl-track" aria-hidden="true">
+                  {item.spans.map((s) => (
+                    <span class="tl-bar" style={bar(s)} title={`${item.name}: ${range(s)}`}></span>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tl h1 { font-size: clamp(1.75rem, 5vw, 2.25rem); margin-bottom: 0.75rem; }
+  .tl-intro { color: var(--muted); max-width: 46rem; }
+
+  .tl-chart {
+    --c-industry: #257de0;
+    --c-research: #f47230;
+    --c-education: #00b894;
+    --c-community: #f2a600;
+    --c-location: #ee7fac;
+    --label-width: 19rem;
+    margin-top: 2rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    .tl-chart {
+      --c-industry: #338ced;
+      --c-research: #e76624;
+      --c-education: #00a888;
+      --c-community: #d28e05;
+      --c-location: #e24d8b;
+    }
+  }
+  .tl-industry { --c: var(--c-industry); }
+  .tl-research { --c: var(--c-research); }
+  .tl-education { --c: var(--c-education); }
+  .tl-community { --c: var(--c-community); }
+  .tl-location { --c: var(--c-location); }
+
+  .tl-row {
+    display: grid;
+    grid-template-columns: var(--label-width) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: center;
+  }
+  .tl-group ul { list-style: none; margin: 0; padding: 0; }
+  .tl-group li { padding: 0.45rem 0; border-top: 1px solid var(--border); }
+  .tl-group li:hover { background: color-mix(in srgb, var(--c) 7%, transparent); }
+
+  .tl-group h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 0;
+    margin: 1.75rem 0 0.4rem;
+    padding: 0;
+  }
+  .tl-swatch { width: 0.75rem; height: 0.75rem; border-radius: 3px; background: var(--c); }
+
+  .tl-label { display: flex; flex-direction: column; line-height: 1.35; }
+  .tl-label strong { font-size: 0.98rem; }
+  .tl-detail { color: var(--muted); font-size: 0.85rem; }
+  .tl-dates { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+
+  /* Track with one faint gridline per year. */
+  .tl-track {
+    position: relative;
+    align-self: stretch;
+    min-height: 1.75rem;
+    background-image: linear-gradient(to right, var(--border) 1px, transparent 1px);
+    background-size: var(--year-width) 100%;
+  }
+  .tl-bar {
+    position: absolute;
+    top: 50%;
+    height: 0.9rem;
+    min-width: 4px;
+    transform: translateY(-50%);
+    border-radius: 4px;
+    background: var(--c);
+    /* 2px surface gap between touching bars */
+    box-shadow: 0 0 0 1px var(--bg);
+  }
+
+  .tl-axis {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+    padding-top: 0.5rem;
+  }
+  .tl-axis .tl-track { min-height: 1.6rem; background: none; border-bottom: 1px solid var(--border); }
+  .tl-year { position: absolute; bottom: 0; height: 4px; border-left: 1px solid var(--border); }
+  .tl-year.major { height: 7px; border-color: var(--muted); }
+  .tl-year span {
+    position: absolute;
+    bottom: 9px;
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 800px) {
+    .tl-row { grid-template-columns: 1fr; row-gap: 0.3rem; }
+    .tl-axis > div:first-child { display: none; }
+    .tl-track { min-height: 1.1rem; }
+  }
+  @media (forced-colors: active) {
+    .tl-bar, .tl-swatch { background: CanvasText; }
+  }
+</style>
