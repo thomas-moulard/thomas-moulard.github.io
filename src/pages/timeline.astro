@@ -76,25 +76,25 @@ const gridStyle = `--year-width:${(100 / (endYear - START_YEAR)).toFixed(4)}%`;
 </Base>
 
 <style>
-  .tl h1 { font-size: clamp(1.75rem, 5vw, 2.25rem); margin-bottom: 0.75rem; }
+  .tl h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.75rem; }
   .tl-intro { color: var(--muted); max-width: 46rem; }
 
   .tl-chart {
-    --c-industry: #257de0;
-    --c-research: #f47230;
-    --c-education: #00b894;
-    --c-community: #f2a600;
-    --c-location: #ee7fac;
+    --c-industry: #0b7a6f;
+    --c-research: #d97706;
+    --c-education: #4f6bbd;
+    --c-community: #8b8f97;
+    --c-location: #b9c2c0;
     --label-width: 19rem;
     margin-top: 2rem;
   }
   @media (prefers-color-scheme: dark) {
     .tl-chart {
-      --c-industry: #338ced;
-      --c-research: #e76624;
-      --c-education: #00a888;
-      --c-community: #d28e05;
-      --c-location: #e24d8b;
+      --c-industry: #4fd1c0;
+      --c-research: #f0a43a;
+      --c-education: #8ea6f0;
+      --c-community: #8b949e;
+      --c-location: #4a5654;
     }
   }
   .tl-industry { --c: var(--c-industry); }
@@ -110,7 +110,8 @@ const gridStyle = `--year-width:${(100 / (endYear - START_YEAR)).toFixed(4)}%`;
     align-items: center;
   }
   .tl-group ul { list-style: none; margin: 0; padding: 0; }
-  .tl-group li { padding: 0.45rem 0; border-top: 1px solid var(--border); }
+  .tl-group li { padding: 0.45rem 0.5rem; border-radius: 8px; }
+  .tl-group li:nth-child(odd) { background: color-mix(in srgb, var(--text) 3%, transparent); }
   .tl-group li:hover { background: color-mix(in srgb, var(--c) 7%, transparent); }
 
   .tl-group h2 {
@@ -122,7 +123,7 @@ const gridStyle = `--year-width:${(100 / (endYear - START_YEAR)).toFixed(4)}%`;
     text-transform: uppercase;
     color: var(--muted);
     border: 0;
-    margin: 1.75rem 0 0.4rem;
+    margin: 2.5rem 0 0.5rem;
     padding: 0;
   }
   .tl-swatch { width: 0.75rem; height: 0.75rem; border-radius: 3px; background: var(--c); }
@@ -130,23 +131,21 @@ const gridStyle = `--year-width:${(100 / (endYear - START_YEAR)).toFixed(4)}%`;
   .tl-label { display: flex; flex-direction: column; line-height: 1.35; }
   .tl-label strong { font-size: 0.98rem; }
   .tl-detail { color: var(--muted); font-size: 0.85rem; }
-  .tl-dates { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+  .tl-dates { color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; }
 
   /* Track with one faint gridline per year. */
   .tl-track {
     position: relative;
     align-self: stretch;
     min-height: 1.75rem;
-    background-image: linear-gradient(to right, var(--border) 1px, transparent 1px);
-    background-size: var(--year-width) 100%;
   }
   .tl-bar {
     position: absolute;
     top: 50%;
-    height: 0.9rem;
-    min-width: 4px;
+    height: 1.1rem;
+    min-width: 6px;
     transform: translateY(-50%);
-    border-radius: 4px;
+    border-radius: 999px;
     background: var(--c);
     /* 2px surface gap between touching bars */
     box-shadow: 0 0 0 1px var(--bg);
@@ -167,8 +166,8 @@ const gridStyle = `--year-width:${(100 / (endYear - START_YEAR)).toFixed(4)}%`;
     bottom: 9px;
     transform: translateX(-50%);
     color: var(--muted);
+    font-family: var(--font-mono);
     font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
   }
 
   @media (max-width: 800px) {

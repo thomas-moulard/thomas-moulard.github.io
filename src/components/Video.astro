@@ -14,9 +14,9 @@ const { id, title, caption } = Astro.props;
      aria-label={`Play video: ${title}`}>
     <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async"
          width="480" height="360" />
-    <svg class="yt-play" viewBox="0 0 68 48" aria-hidden="true">
-      <path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" />
-      <path class="yt-play-arrow" d="M45 24 27 14v20" />
+    <svg class="yt-play" viewBox="0 0 56 56" aria-hidden="true">
+      <circle cx="28" cy="28" r="28" />
+      <path d="M23 18 39 28 23 38z" />
     </svg>
   </a>
   <figcaption>{caption}</figcaption>

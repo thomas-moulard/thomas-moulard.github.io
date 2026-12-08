@@ -1,4 +1,10 @@
 ---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-400-italic.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
 import { SITE_TITLE, SITE_ROLE, SITE_DESCRIPTION, AVATAR_SMALL, OG_IMAGE } from '../consts';
 import { getPosts } from '../posts';
@@ -35,8 +41,8 @@ const isHome = Astro.url.pathname === '/';
   <meta name="description" content={description}>
   <meta name="author" content="Thomas Moulard">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1312" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href={canonical}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="sitemap" href="/sitemap-index.xml">
@@ -97,6 +103,32 @@ const isHome = Astro.url.pathname === '/';
   <main id="main">
     <slot />
   </main>
+
+  {isHome && (
+    <script>
+      // Highlight the section being read in the section nav: the last section
+      // whose top has passed a line a third of the way down the window.
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]')];
+      const sections = links.map((a) => document.getElementById(a.hash.slice(1)));
+      let scheduled = false;
+      const update = () => {
+        scheduled = false;
+        const line = window.innerHeight / 3;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        let current = 0;
+        sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) current = i; });
+        if (atBottom) current = sections.length - 1;
+        links.forEach((a, i) => {
+          if (i === current) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      };
+      const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } };
+      addEventListener('scroll', schedule, { passive: true });
+      addEventListener('resize', schedule);
+      update();
+    </script>
+  )}
 
   <footer class="site-footer">
     <p>© {new Date().getFullYear()} Thomas Moulard</p>
