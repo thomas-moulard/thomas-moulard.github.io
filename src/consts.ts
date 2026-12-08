@@ -1,6 +1,6 @@
 export const SITE_TITLE = 'Thomas Moulard';
 export const SITE_DESCRIPTION =
-  'Engineering leader in simulation, autonomous vehicles and robotics. Senior Manager, AI/ML Engineering at General Motors.';
+  'Thomas Moulard leads engineering teams that build simulation and testing tools for autonomous vehicles, currently at General Motors.';
 /** Role shown after the name in the home page title and in link previews. */
 export const SITE_ROLE = 'Senior Engineering Manager at General Motors';
 /** Portrait, served from public/. avatar.jpg is 400px, avatar-240.jpg is 240px. */
