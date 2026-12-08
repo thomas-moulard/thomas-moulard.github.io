@@ -1,0 +1,18 @@
+# Monthly dependency updates, one grouped pull request per ecosystem.
+# The build check runs on each pull request; merge it if it is green.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

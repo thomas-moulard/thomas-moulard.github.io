@@ -1,0 +1,52 @@
+name: Link check
+
+# Every Monday, builds the site and checks every link in it. If any link is
+# broken, opens (or updates) a single "Broken links" issue with the list.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # 403 and 429 are accepted because many sites block or rate-limit
+          # bots even when the page is fine. LinkedIn always refuses bots.
+          args: >-
+            --no-progress
+            --root-dir ${{ github.workspace }}/dist
+            --max-retries 3
+            --accept '100..=103,200..=299,403,429'
+            --exclude 'linkedin\.com'
+            'dist/**/*.html'
+          fail: false
+
+      - name: Open or update the issue
+        if: steps.lychee.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Broken links"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file lychee/out.md
+            gh issue comment "$number" --body "Still failing on $(date -u +%F). The list above is updated."
+          else
+            gh issue create --title "$title" --body-file lychee/out.md
+          fi

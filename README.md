@@ -39,3 +39,18 @@ It is served at `/blog/my-post/`, listed at `/blog/`, and added to `/rss.xml`
 and the sitemap. Add `draft: true` to keep a post unpublished. The "Blog"
 link appears in the header once at least one post is published.
 `src/content/blog/hello-world.md` is a draft example to copy.
+
+## Automation
+
+All in `.github/`:
+
+- `workflows/deploy.yml`: builds and deploys on every push to `master`, and
+  again on the 1st of each month so the timeline's "present" bar stays current.
+  Run it by hand from the Actions tab to redeploy at any time.
+- `workflows/ci.yml`: builds every pull request and every push to another
+  branch, so a broken build shows up before it reaches `master`.
+- `workflows/link-check.yml`: every Monday, checks every link on the built site
+  and opens (or updates) a "Broken links" issue if any fail. Close the issue
+  once fixed. Run it by hand from the Actions tab after editing links.
+- `dependabot.yml`: opens one grouped pull request per month for npm packages
+  and one for GitHub Actions. Merge them when the build check is green.
