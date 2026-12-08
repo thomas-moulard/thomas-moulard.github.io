@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
 ---
 <Base ogType="profile">
   <script type="application/ld+json" slot="head" is:inline>
@@ -114,18 +115,12 @@ import Base from '../layouts/Base.astro';
               Origin, a vehicle designed without a steering wheel or
               pedals.</p>
             <div class="role-media">
-              <figure>
-                <iframe src="https://www.youtube-nocookie.com/embed/X3E7p4S_1m4?rel=0"
-                        title="Cruise driverless Chevrolet Bolt" loading="lazy"
-                        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-                <figcaption>The Cruise robotaxi based on the Chevrolet Bolt.</figcaption>
-              </figure>
-              <figure>
-                <iframe src="https://www.youtube-nocookie.com/embed/tV1aRN9TOSw?rel=0"
-                        title="The Cruise Origin, an autonomous shuttle with no pedals or steering wheel" loading="lazy"
-                        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-                <figcaption>The Cruise Origin.</figcaption>
-              </figure>
+              <Video id="X3E7p4S_1m4"
+                       title="Cruise driverless Chevrolet Bolt"
+                       caption="The Cruise robotaxi based on the Chevrolet Bolt." />
+              <Video id="tV1aRN9TOSw"
+                       title="The Cruise Origin, an autonomous shuttle with no pedals or steering wheel"
+                       caption="The Cruise Origin." />
             </div>
           </div>
         </li>
@@ -152,12 +147,9 @@ import Base from '../layouts/Base.astro';
               used to evaluate localization algorithms for ARCore and virtual
               reality products.</p>
             <div class="role-media">
-              <figure>
-                <iframe src="https://www.youtube-nocookie.com/embed/ttdPqly4OF8?rel=0"
-                        title="ARCore: augmented reality at Android scale" loading="lazy"
-                        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-                <figcaption>ARCore, Google's augmented reality platform for Android. Video by Google.</figcaption>
-              </figure>
+              <Video id="ttdPqly4OF8"
+                       title="ARCore: augmented reality at Android scale"
+                       caption="ARCore, Google's augmented reality platform for Android. Video by Google." />
             </div>
           </div>
         </li>
@@ -171,12 +163,9 @@ import Base from '../layouts/Base.astro';
               and playback, time series tooling, cloud processing with Cloud
               Dataflow and Apache Beam, real-time C++ performance.</p>
             <div class="role-media">
-              <figure>
-                <iframe src="https://www.youtube-nocookie.com/embed/iyZE0psQsX0?rel=0"
-                        title="Video from my time at X in Tokyo" loading="lazy"
-                        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-                <figcaption>From my time at X in Tokyo.</figcaption>
-              </figure>
+              <Video id="iyZE0psQsX0"
+                       title="Video from my time at X in Tokyo"
+                       caption="From my time at X in Tokyo." />
             </div>
           </div>
         </li>
@@ -208,18 +197,12 @@ import Base from '../layouts/Base.astro';
               Éric Marchand, Claire Dune, Nicolas Perrin, Duong Dang,
               Antonio El-Khoury, Léo Baudouin.</p>
             <div class="role-media">
-              <figure>
-                <iframe src="https://www.youtube-nocookie.com/embed/cUZ0nNiPs70?rel=0"
-                        title="Humanoid robot research video 1" loading="lazy"
-                        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-                <figcaption>Humanoid robot research.</figcaption>
-              </figure>
-              <figure>
-                <iframe src="https://www.youtube-nocookie.com/embed/GE_3JXfeS5o?rel=0"
-                        title="Humanoid robot research video 2" loading="lazy"
-                        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-                <figcaption>Humanoid robot research.</figcaption>
-              </figure>
+              <Video id="cUZ0nNiPs70"
+                       title="Humanoid robot research video 1"
+                       caption="Humanoid robot research." />
+              <Video id="GE_3JXfeS5o"
+                       title="Humanoid robot research video 2"
+                       caption="Humanoid robot research." />
             </div>
           </div>
         </li>

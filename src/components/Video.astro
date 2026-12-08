@@ -1,0 +1,38 @@
+---
+// Click-to-play YouTube video. Shows only the thumbnail until clicked, then
+// swaps in the youtube-nocookie player, so the page doesn't load ~1 MB of
+// player scripts per video. Without JavaScript the link opens YouTube.
+interface Props {
+  id: string;
+  title: string;
+  caption: string;
+}
+const { id, title, caption } = Astro.props;
+---
+<figure>
+  <a class="yt" href={`https://www.youtube.com/watch?v=${id}`} data-id={id} data-title={title}
+     aria-label={`Play video: ${title}`}>
+    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async"
+         width="480" height="360" />
+    <svg class="yt-play" viewBox="0 0 68 48" aria-hidden="true">
+      <path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" />
+      <path class="yt-play-arrow" d="M45 24 27 14v20" />
+    </svg>
+  </a>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a.yt');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${link.dataset.id}?rel=0&autoplay=1`;
+    iframe.title = link.dataset.title ?? '';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+    iframe.allowFullscreen = true;
+    link.replaceWith(iframe);
+    iframe.focus();
+  });
+</script>

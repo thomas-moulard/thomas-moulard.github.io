@@ -238,20 +238,6 @@ main > section:first-child h2 { margin-top: 2rem; }
 }
 .tag { color: var(--muted); margin-left: 0.25rem; vertical-align: 0.1em; }
 
-/* Videos */
-.videos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1rem;
-}
-.videos iframe {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
 /* Videos illustrating a role in the experience list */
 .role-media {
   display: flex;
@@ -260,7 +246,8 @@ main > section:first-child h2 { margin-top: 2rem; }
   margin-top: 0.9rem;
 }
 .role-media figure { margin: 0; flex: 1 1 15rem; max-width: 24rem; }
-.role-media iframe {
+.role-media iframe,
+.role-media .yt {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -268,6 +255,27 @@ main > section:first-child h2 { margin-top: 2rem; }
   border-radius: var(--radius);
   background: var(--surface);
 }
+/* Click-to-play thumbnail (src/components/Video.astro) */
+.role-media .yt { position: relative; overflow: hidden; }
+.role-media .yt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* crops the letterbox bars of YouTube's 4:3 thumbnails */
+  transition: filter 0.15s;
+}
+.yt-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 68px;
+  height: 48px;
+  translate: -50% -50%;
+}
+.yt-play path { fill: #212121; fill-opacity: 0.8; transition: fill 0.15s, fill-opacity 0.15s; }
+.yt-play .yt-play-arrow { fill: #fff; fill-opacity: 1; }
+.yt:hover .yt-play path:first-child,
+.yt:focus-visible .yt-play path:first-child { fill: #f00; fill-opacity: 1; }
+.yt:hover img { filter: brightness(0.9); }
+.yt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .role-media figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.35rem; }
 
 /* Media and press */
@@ -377,7 +385,6 @@ main > section:first-child h2 { margin-top: 2rem; }
   .home .media dt { grid-column: 1; }
   .home .media dd { grid-column: 2; margin-top: 1rem; }
   .home .timeline > li { grid-template-columns: 12rem 1fr; }
-  .home .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 75%; }
 }
 
 /* Full-width inner pages (timeline) */
@@ -393,7 +400,7 @@ body:has(.tl) > * { max-width: 100rem; padding-inline: clamp(1.25rem, 4vw, 5rem)
 }
 
 @media print {
-  .toc, .skip-link, .videos, .role-media { display: none; }
+  .toc, .skip-link, .role-media { display: none; }
   body { background: #fff; color: #000; }
   a { color: inherit; }
 }
