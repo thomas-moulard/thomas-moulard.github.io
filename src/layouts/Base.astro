@@ -50,10 +50,11 @@ const isHome = Astro.url.pathname === '/';
   <meta name="twitter:card" content="summary">
   <slot name="head" />
 </head>
-<body>
+<body class={isHome ? 'home' : undefined}>
   <a class="skip-link" href="#main">Skip to content</a>
 
   {isHome ? (
+    <div class="sidebar">
     <header class="site-header">
       <img class="avatar" src={`${AVATAR}?s=240`} width="120" height="120" alt="Portrait of Thomas Moulard">
       <div>
@@ -68,6 +69,8 @@ const isHome = Astro.url.pathname === '/';
         </ul>
       </div>
     </header>
+    <slot name="nav" />
+    </div>
   ) : (
     <header class="site-header compact">
       <a class="home" href="/">
@@ -82,8 +85,6 @@ const isHome = Astro.url.pathname === '/';
       </nav>
     </header>
   )}
-
-  <slot name="nav" />
 
   <main id="main">
     <slot />
