@@ -1,7 +1,8 @@
 name: Link check
 
 # Every Monday, builds the site and checks every link in it. If any link is
-# broken, opens (or updates) a single "Broken links" issue with the list.
+# broken, opens (or updates) a single "Broken links" issue with the list,
+# and the run fails so GitHub also emails a failure notice.
 on:
   schedule:
     - cron: '0 6 * * 1'
@@ -42,6 +43,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          cat lychee/out.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$(gh api repos/${{ github.repository }} --jq .has_issues)" != true ]; then
+            echo "Issues are turned off for this repository; see the run summary."
+            exit 1
+          fi
           title="Broken links"
           number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
           if [ -n "$number" ]; then
@@ -50,3 +56,7 @@ jobs:
           else
             gh issue create --title "$title" --body-file lychee/out.md
           fi
+
+      - name: Fail the run if links are broken
+        if: steps.lychee.outputs.exit_code != 0
+        run: exit 1
