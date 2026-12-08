@@ -23,7 +23,7 @@ export const groups: Group[] = [
     id: 'industry',
     title: 'Industry',
     items: [
-      { name: 'General Motors', detail: 'Senior Manager, AI/ML Engineering, Sim Foundations', spans: [{ start: '2026-01' }] },
+      { name: 'General Motors', detail: 'Senior Manager, AI/ML Engineering, leading ScenarioKit', spans: [{ start: '2026-01' }] },
       { name: 'Cruise', detail: 'Staff Software Engineer to Senior Staff Technical Lead Manager', spans: [{ start: '2022-08', end: '2026-01' }] },
       { name: 'Amazon Web Services', detail: 'Senior Software Engineer', spans: [{ start: '2018-11', end: '2022-08' }] },
       { name: 'Google', detail: 'Senior Software Engineer', spans: [{ start: '2017-01', end: '2018-11' }] },
