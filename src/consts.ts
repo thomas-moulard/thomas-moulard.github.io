@@ -1,5 +1,10 @@
 export const SITE_TITLE = 'Thomas Moulard';
 export const SITE_DESCRIPTION =
   'Engineering leader in simulation, autonomous vehicles and robotics. Senior Manager, AI/ML Engineering at General Motors.';
-export const AVATAR =
-  'https://s.gravatar.com/avatar/e877416f9691734f15e95c29bddde918';
+/** Role shown after the name in the home page title and in link previews. */
+export const SITE_ROLE = 'Senior Engineering Manager at General Motors';
+/** Portrait, served from public/. avatar.jpg is 400px, avatar-240.jpg is 240px. */
+export const AVATAR = '/avatar.jpg';
+export const AVATAR_SMALL = '/avatar-240.jpg';
+/** 1200x630 link preview image, served from public/. */
+export const OG_IMAGE = '/og-image.jpg';
