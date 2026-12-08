@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [master]
+  # Rebuild on the 1st of every month so date-based content (the timeline's
+  # "present" bar) stays current even when nothing is pushed.
+  schedule:
+    - cron: '0 6 1 * *'
   workflow_dispatch:
 
 permissions:
