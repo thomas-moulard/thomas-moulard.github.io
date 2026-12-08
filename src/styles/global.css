@@ -389,6 +389,8 @@ main > section:first-child h2 { margin-top: 2rem; }
 .role-media figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.35rem; }
 
 /* Media and press */
+.contrib { padding-left: 1.2rem; }
+.contrib > li { margin-bottom: 0.4rem; }
 .media dt { font-weight: 600; margin-top: 1rem; }
 .media dd { margin: 0.15rem 0 0; color: var(--muted); }
 

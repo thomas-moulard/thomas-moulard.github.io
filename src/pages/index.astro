@@ -37,6 +37,7 @@ import CareerTimeline from '../components/CareerTimeline.astro';
       <li><a href="#about">About</a></li>
       <li><a href="#timeline">Timeline</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#talks">Talks</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#more">Media and languages</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -120,9 +121,45 @@ import CareerTimeline from '../components/CareerTimeline.astro';
             <p class="org"><a href="https://aws.amazon.com/">Amazon Web Services</a> · Sunnyvale, California</p>
             <p>Technical lead for the API of AWS IoT RoboRunner, a service
               to orchestrate fleets of industrial robots, through its launch
-              at re:Invent. I also led AWS contributions to
-              ROS&nbsp;2: testing, QoS support, rosbag and developer
-              tooling.</p>
+              at re:Invent. Before that, I led AWS contributions to
+              ROS&nbsp;2 and started the ROS&nbsp;2 Tooling Working Group.
+              My ROS&nbsp;2 work
+              (<a href="https://github.com/pulls?q=author%3Athomas-moulard+org%3Aros-tooling+is%3Amerged">pull requests</a>):</p>
+            <ul class="contrib">
+              <li><strong>Sanitizer testing for ROS&nbsp;2 core:</strong> added
+                ASan/TSan nightly CI and fixed the leaks it found
+                (<a href="https://github.com/ros2/ci/pull/279">ci#279</a>,
+                <a href="https://github.com/ros2/rcutils/pull/147">rcutils#147</a>,
+                <a href="https://github.com/ros2/rclpy/pull/326">rclpy#326</a>).</li>
+              <li><strong>Security:</strong> wrote the ROS&nbsp;2 threat model and
+                a security test framework for ROS&nbsp;2 nodes
+                (<a href="https://github.com/ros2/design/pull/218">design#218</a>,
+                <a href="https://github.com/aws-robotics/ROS2-SecTest/pull/6">ROS2-SecTest#6</a>).
+                I was also an AWS Security Guardian.</li>
+              <li><strong>GitHub CI for ROS packages:</strong> extended setup-ros
+                and action-ros-ci to macOS, Windows and every supported ROS
+                distribution
+                (<a href="https://github.com/ros-tooling/setup-ros/pull/15">setup-ros#15</a>,
+                <a href="https://github.com/ros-tooling/setup-ros/pull/38">setup-ros#38</a>,
+                <a href="https://github.com/ros-tooling/action-ros-ci/pull/37">action-ros-ci#37</a>).</li>
+              <li><strong>Coverage and linting:</strong> added C++ code coverage
+                and per-package linting to that CI, and set up CI for rosbag2
+                (<a href="https://github.com/ros-tooling/action-ros-ci/pull/29">action-ros-ci#29</a>,
+                <a href="https://github.com/ros-tooling/action-ros-lint/pull/14">action-ros-lint#14</a>,
+                <a href="https://github.com/ros2/rosbag2/pull/228">rosbag2#228</a>).</li>
+              <li><strong>CI images and metrics:</strong> published ROS CI Docker
+                images and added CI success metrics for the working group
+                repositories
+                (<a href="https://github.com/ros-tooling/setup-ros-docker/pull/1">setup-ros-docker#1</a>,
+                <a href="https://github.com/ros-tooling/action-cloudwatch-metrics/pull/60">action-cloudwatch-metrics#60</a>).</li>
+              <li><strong>ARM cross-compilation:</strong> added CI and automatic
+                PyPI releases to the cross_compile tool
+                (<a href="https://github.com/ros-tooling/cross_compile/pull/26">cross_compile#26</a>,
+                <a href="https://github.com/ros-tooling/cross_compile/pull/61">cross_compile#61</a>).</li>
+              <li><strong>Windows packaging:</strong> added Windows dependency
+                packages for ROS&nbsp;2
+                (<a href="https://github.com/ros2/choco-packages/pull/9">choco-packages#9</a>).</li>
+            </ul>
           </div>
         </li>
 
@@ -185,7 +222,12 @@ import CareerTimeline from '../components/CareerTimeline.astro';
             <p><em>Themes:</em> trajectory execution on the HRP-2 humanoid robot,
               robotics architecture, computer vision.</p>
             <p><em>Software:</em> ROS contributor and evangelist (ROS@LAAS,
-              ROS REP 120).</p>
+              ROS REP 120): work on the URDF parser
+              (<a href="https://github.com/ros/urdfdom/commits?author=thomas-moulard">urdfdom</a>)
+              and console_bridge
+              (<a href="https://github.com/ros/console_bridge/pull/9">console_bridge#9</a>),
+              and maintainer of vision_visp, the ViSP ROS wrapper
+              (<a href="https://github.com/ros/rosdistro/pull/3442">rosdistro#3442</a>).</p>
             <p><em>With:</em> Florent Lamiraux, Olivier Stasse, Nicolas Mansard,
               Éric Marchand, Claire Dune, Nicolas Perrin, Duong Dang,
               Antonio El-Khoury, Léo Baudouin.</p>
@@ -220,9 +262,45 @@ import CareerTimeline from '../components/CareerTimeline.astro';
       </ul>
     </section>
 
+    <section id="talks" aria-labelledby="talks-title">
+      <h2 id="talks-title">Talks</h2>
+      <ul class="refs">
+        <li>
+          <cite>Is ROS&nbsp;2 ready for production? A look at ROS&nbsp;2 reliability, performance and security improvements</cite>
+          <span class="venue">Keynote, ROSCon France, 2019.</span>
+          <span class="ref-links">
+            <a href="https://discourse.openrobotics.org/t/roscon-fr-2019-report/9603">Event report</a>
+          </span>
+        </li>
+        <li>
+          <cite>Raising the Bar on Robotics Code Quality</cite>
+          <span class="venue">2019. Sanitizers, thread-safety annotations and fuzzing for ROS&nbsp;2.</span>
+          <span class="ref-links">
+            <a href="https://www.slideshare.net/slideshow/raising-the-bar-on-robotics-code-quality/159910393">Slides</a>
+          </span>
+        </li>
+        <li>
+          <cite>Developing intelligent robots with AWS RoboMaker</cite>
+          <span class="venue">O'Reilly Open Source Software Conference (OSCON 2019). Portland, USA, 2019.</span>
+          <span class="ref-links">
+            <a href="https://conferences.oreilly.com/oscon/oscon-or-2019/public/schedule/detail/79392">Abstract</a>
+            <a href="https://www.slideshare.net/slideshow/developing-intelligent-robots-with-aws-robomaker/156420168">Slides</a>
+          </span>
+        </li>
+      </ul>
+    </section>
+
     <section id="publications" aria-labelledby="publications-title">
       <h2 id="publications-title">Publications and patents</h2>
       <ul class="refs">
+        <li>
+          <cite>ROS&nbsp;2 Robotic Systems Threat Model</cite>
+          <span class="authors">T. Moulard, J. Hortala, X. Perez, G. Olalde, B. Erice, O. Olalde, D. Mayoral.</span>
+          <span class="venue">ROS&nbsp;2 design article, 2019.</span>
+          <span class="ref-links">
+            <a href="https://design.ros2.org/articles/ros2_threat_model.html">Online</a>
+          </span>
+        </li>
         <li>
           <cite>Integration of Non-Inclusive Contacts in Posture Generation</cite>
           <span class="authors">S. Brossette, A. Escande, J. Vaillant, F. Keith, T. Moulard, A. Kheddar.</span>
