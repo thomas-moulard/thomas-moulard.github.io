@@ -252,6 +252,24 @@ main > section:first-child h2 { margin-top: 2rem; }
   background: var(--surface);
 }
 
+/* Videos illustrating a role in the experience list */
+.role-media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+.role-media figure { margin: 0; flex: 1 1 15rem; max-width: 24rem; }
+.role-media iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.role-media figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.35rem; }
+
 /* Media and press */
 .media dt { font-weight: 650; margin-top: 1rem; }
 .media dd { margin: 0.15rem 0 0; color: var(--muted); }
@@ -375,7 +393,7 @@ body:has(.tl) > * { max-width: 100rem; padding-inline: clamp(1.25rem, 4vw, 5rem)
 }
 
 @media print {
-  .toc, .skip-link, .videos { display: none; }
+  .toc, .skip-link, .videos, .role-media { display: none; }
   body { background: #fff; color: #000; }
   a { color: inherit; }
 }
