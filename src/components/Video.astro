@@ -2,18 +2,36 @@
 // Click-to-play YouTube video. Shows only the thumbnail until clicked, then
 // swaps in the youtube-nocookie player, so the page doesn't load ~1 MB of
 // player scripts per video. Without JavaScript the link opens YouTube.
+//
+// The thumbnail is downloaded from YouTube at build time, cropped to 16:9
+// (YouTube's hqdefault.jpg is 4:3 with black bars) and served from this site
+// as WebP, so visitors make no request to Google until they press play. If
+// YouTube can't be reached during the build, the page falls back to
+// YouTube's own thumbnail URL instead of failing.
+import { getImage } from 'astro:assets';
+
 interface Props {
   id: string;
   title: string;
   caption: string;
 }
 const { id, title, caption } = Astro.props;
+
+const remote = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+let thumb = remote;
+try {
+  const response = await fetch(remote, { method: 'HEAD' });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const image = await getImage({ src: remote, width: 480, height: 270, fit: 'cover', format: 'webp' });
+  thumb = image.src;
+} catch (error) {
+  console.warn(`[Video] Using YouTube's thumbnail URL for ${id}: ${(error as Error).message}`);
+}
 ---
 <figure>
   <a class="yt" href={`https://www.youtube.com/watch?v=${id}`} data-id={id} data-title={title}
      aria-label={`Play video: ${title}`}>
-    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async"
-         width="480" height="360" />
+    <img src={thumb} alt="" loading="lazy" decoding="async" width="480" height="270" />
     <svg class="yt-play" viewBox="0 0 56 56" aria-hidden="true">
       <circle cx="28" cy="28" r="28" />
       <path d="M23 18 39 28 23 38z" />

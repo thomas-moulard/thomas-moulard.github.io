@@ -44,7 +44,10 @@ const isHome = Astro.url.pathname === '/';
   <meta name="theme-color" content="#f6f7f6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1312" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href={canonical}>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="sitemap" href="/sitemap-index.xml">
   {hasBlog && <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} blog`} href="/rss.xml">}
 
@@ -122,7 +125,31 @@ const isHome = Astro.url.pathname === '/';
           if (i === current) a.setAttribute('aria-current', 'true');
           else a.removeAttribute('aria-current');
         });
+        // On phones the list scrolls sideways: keep the current link in view.
+        if (list && list.scrollWidth > list.clientWidth && current !== shown) {
+          const link = links[current];
+          const left = link.offsetLeft - list.offsetLeft;
+          const visibleStart = list.scrollLeft + 20;
+          const visibleEnd = list.scrollLeft + list.clientWidth - 56;
+          if (left < visibleStart || left + link.offsetWidth > visibleEnd) {
+            list.scrollTo({ left: left - (list.clientWidth - link.offsetWidth) / 2, behavior: shown < 0 ? 'auto' : 'smooth' });
+          }
+        }
+        shown = current;
       };
+      // Fade the edge of the section list that has more links to scroll to.
+      const list = document.querySelector<HTMLElement>('.toc ul');
+      let shown = -1;
+      const markOverflow = () => {
+        if (!list) return;
+        const more = [];
+        if (list.scrollLeft > 1) more.push('start');
+        if (list.scrollLeft + list.clientWidth < list.scrollWidth - 1) more.push('end');
+        list.dataset.more = more.join(' ');
+      };
+      list?.addEventListener('scroll', markOverflow, { passive: true });
+      addEventListener('resize', markOverflow);
+      markOverflow();
       const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } };
       addEventListener('scroll', schedule, { passive: true });
       addEventListener('resize', schedule);
