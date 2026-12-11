@@ -26,3 +26,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Accessibility check
         run: npm run a11y
+      - name: CV PDF
+        run: npm run cv

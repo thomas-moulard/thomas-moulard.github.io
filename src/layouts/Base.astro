@@ -69,13 +69,20 @@ const isHome = Astro.url.pathname === '/';
   {isHome && GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION}>}
   {isHome && BING_SITE_VERIFICATION && <meta name="msvalidate.01" content={BING_SITE_VERIFICATION}>}
   {GA_MEASUREMENT_ID && (
-    <>
-      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
-      <script is:inline set:html={`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)});`}></script>
-    </>
+    <script is:inline set:html={`// Google Analytics loads only after the visitor allows it (see the banner).
+window.loadAnalytics = function () {
+  if (window.gtagLoaded) return;
+  window.gtagLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)});
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ${JSON.stringify(GA_MEASUREMENT_ID)};
+  document.head.appendChild(s);
+};
+try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAnalytics(); } catch (e) {}`} />
   )}
   <slot name="head" />
 </head>
@@ -94,6 +101,7 @@ gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)});`}></script>
           <li><a href="https://www.linkedin.com/in/moulard">LinkedIn</a></li>
           <li><a href="https://github.com/thomas-moulard">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?user=HDaEXIMAAAAJ">Google Scholar</a></li>
+          <li><a href="/cv.pdf">CV (PDF)</a></li>
           {hasBlog && <li><a href="/blog/">Blog</a></li>}
         </ul>
       </div>
@@ -171,6 +179,55 @@ gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)});`}></script>
 
   <footer class="site-footer">
     <p>© {new Date().getFullYear()} Thomas Moulard</p>
+    {GA_MEASUREMENT_ID && (
+      <p class="privacy">This site uses Google Analytics to count visits, only if
+        you allow it. <button type="button" class="link-button" data-consent-open>Change your choice</button></p>
+    )}
   </footer>
+
+  {GA_MEASUREMENT_ID && (
+    <>
+      <div class="consent" role="region" aria-label="Analytics choice" hidden>
+        <p>May this site use Google Analytics to count visits? It sets cookies. Nothing is tracked unless you allow it.</p>
+        <div class="consent-actions">
+          <button type="button" data-consent="granted">Allow</button>
+          <button type="button" data-consent="denied">Decline</button>
+        </div>
+      </div>
+      <script is:inline>
+        (function () {
+          var banner = document.querySelector('.consent');
+          var stored = null;
+          try { stored = localStorage.getItem('analytics-consent'); } catch (e) {}
+          if (!stored) banner.hidden = false;
+          banner.addEventListener('click', function (e) {
+            var choice = e.target.getAttribute && e.target.getAttribute('data-consent');
+            if (!choice) return;
+            try { localStorage.setItem('analytics-consent', choice); } catch (err) {}
+            banner.hidden = true;
+            if (choice === 'granted') {
+              window.loadAnalytics();
+            } else {
+              // Remove any Google Analytics cookies set by an earlier "Allow".
+              document.cookie.split(';').forEach(function (c) {
+                var name = c.split('=')[0].trim();
+                if (name.indexOf('_ga') === 0) {
+                  var host = location.hostname.replace(/^www\./, '');
+                  ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+                    document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+                  });
+                }
+              });
+            }
+          });
+          var open = document.querySelector('[data-consent-open]');
+          if (open) open.addEventListener('click', function () {
+            banner.hidden = false;
+            banner.querySelector('button').focus();
+          });
+        })();
+      </script>
+    </>
+  )}
 </body>
 </html>

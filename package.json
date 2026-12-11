@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "a11y": "node scripts/a11y.mjs"
+    "a11y": "node scripts/a11y.mjs",
+    "cv": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

@@ -174,14 +174,18 @@ strong { font-weight: 600; }
   white-space: nowrap;
 }
 
+/* Phones: small photo beside the name so the page content starts on the
+   first screen. */
 @media (max-width: 560px) {
   .site-header:not(.compact) {
-    flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
-    padding-top: 2rem;
+    padding-block: 1.5rem 1rem;
   }
-  .site-header:not(.compact) .avatar { width: 88px; height: 88px; }
+  .site-header:not(.compact) .avatar { width: 64px; height: 64px; }
+  .site-header:not(.compact) h1 { font-size: 1.75rem; }
+  .site-header:not(.compact) .tagline { font-size: 1rem; margin-top: 0.2rem; }
+  .site-header:not(.compact) .location { margin-bottom: 0.5rem; }
 }
 
 /* Section nav, sticky on scroll */
@@ -519,8 +523,78 @@ main > section:first-child h2 { margin-top: 2rem; }
   font-size: 0.9rem;
 }
 
+.site-footer .privacy { margin-top: 0.35rem; }
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Analytics consent banner */
+.consent {
+  position: fixed;
+  z-index: 20;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  margin-left: auto;
+  max-width: 34rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.15);
+  font-size: 0.92rem;
+}
+/* Beats the page-block rules (body > *) that set width and padding. */
+body > .consent,
+body.home > .consent {
+  max-width: 34rem;
+  margin: 0 0 0 auto;
+  padding: 1rem 1.25rem;
+}
+.consent[hidden] { display: none; }
+.consent p { margin: 0; flex: 1 1 16rem; }
+.consent-actions { display: flex; gap: 0.5rem; }
+.consent button {
+  font: inherit;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  cursor: pointer;
+}
+.consent button[data-consent="denied"] {
+  background: transparent;
+  color: var(--accent);
+}
+
+.print-only { display: none; }
+
+/* Print, also used to generate /cv.pdf (scripts/cv-pdf.mjs). */
 @media print {
-  .toc, .skip-link, .role-media { display: none; }
+  html { font-size: 10.5px; }
+  .toc, .skip-link, .role-media, .consent, .site-footer, #timeline,
+  .links a[href$=".pdf"] { display: none; }
+  .print-only { display: inline; }
   body { background: #fff; color: #000; }
+  body > *, .sidebar > * { max-width: none; padding-inline: 0; }
   a { color: inherit; }
+  .site-header { padding-block: 0 1rem; }
+  h2 { margin: 1.75rem 0 0.75rem; }
+  .home .timeline > li { padding-block: 0.6rem; }
+  .refs > li, .contrib > li, .timeline h3, .timeline .org { break-inside: avoid; }
+  .timeline h3 { break-after: avoid; }
+  h2, h3 { break-after: avoid; }
 }
