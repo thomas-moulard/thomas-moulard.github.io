@@ -19,4 +19,4 @@ export const BING_SITE_VERIFICATION = '';
  * Google Analytics 4 measurement ID ("G-XXXXXXXXXX", from Admin > Data
  * streams in Google Analytics). Leave empty to load no analytics at all.
  */
-export const GA_MEASUREMENT_ID = '';
+export const GA_MEASUREMENT_ID = 'G-EQYHWSRWL9';
