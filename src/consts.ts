@@ -6,12 +6,14 @@ export const SITE_DESCRIPTION_FR =
 export const SITE_DESCRIPTION_JA =
   'ムラー　トマは、自動運転車向けのシミュレーション・テストツールを開発するエンジニアリングチームを率いています。現在は General Motors に所属しています。';
 /** Role shown after the name in the home page title and in link previews. */
-export const SITE_ROLE = 'Senior Engineering Manager at General Motors';
-export const SITE_ROLE_FR = 'Senior Engineering Manager chez General Motors';
-export const SITE_ROLE_JA = 'General Motors シニアエンジニアリングマネージャー';
-/** Portrait, served from public/. avatar.jpg is 400px, avatar-240.jpg is 240px. */
+export const SITE_ROLE = 'Senior Manager, AI/ML Engineering at General Motors';
+export const SITE_ROLE_FR = 'Senior Manager, AI/ML Engineering chez General Motors';
+export const SITE_ROLE_JA = 'General Motors Senior Manager, AI/ML Engineering';
+/**
+ * Portrait, served from public/. avatar.jpg is 400px (structured data). The
+ * page header uses avatar-120.webp / avatar-240.webp (2x) / avatar-80.webp.
+ */
 export const AVATAR = '/avatar.jpg';
-export const AVATAR_SMALL = '/avatar-240.jpg';
 /** 1200x630 link preview image, served from public/. */
 export const OG_IMAGE = '/og-image.jpg';
 /**

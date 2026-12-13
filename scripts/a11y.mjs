@@ -1,5 +1,6 @@
 // Accessibility check: serves the built site (dist/) and runs axe-core
-// (WCAG 2.1 A/AA rules) on every built page, in both light and dark mode.
+// (WCAG 2.2 A/AA rules) on every built page, in light and dark mode, at
+// desktop and phone width.
 // Run after `npm run build` with `npm run a11y`. Exits 1 on any violation.
 //
 // Set CHROMIUM_PATH to use an already installed Chromium instead of the one
@@ -11,7 +12,11 @@ import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
-const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+const VIEWPORTS = {
+  desktop: { width: 1440, height: 900 },
+  phone: { width: 390, height: 844 },
+};
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png',
@@ -53,8 +58,9 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 let failures = 0;
 const summary = [];
+for (const [device, viewport] of Object.entries(VIEWPORTS))
 for (const colorScheme of ['light', 'dark']) {
-  const context = await browser.newContext({ colorScheme, viewport: { width: 1440, height: 900 } });
+  const context = await browser.newContext({ colorScheme, viewport });
   // Third-party embeds (YouTube thumbnails) are not part of the check.
   await context.route((url) => !url.href.startsWith(base), (route) => route.abort());
   for (const path of pages) {
@@ -62,7 +68,7 @@ for (const colorScheme of ['light', 'dark']) {
     await page.goto(base + path, { waitUntil: 'load' });
     const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
     await page.close();
-    const label = `${path} (${colorScheme})`;
+    const label = `${path} (${device}, ${colorScheme})`;
     if (violations.length === 0) {
       console.log(`ok   ${label}`);
       continue;
@@ -73,7 +79,7 @@ for (const colorScheme of ['light', 'dark']) {
       console.log(`  ${v.id} [${v.impact}]: ${v.help}`);
       for (const node of v.nodes.slice(0, 5)) console.log(`    ${node.target.join(' ')}`);
       if (v.nodes.length > 5) console.log(`    ...and ${v.nodes.length - 5} more`);
-      summary.push(`| \`${path}\` | ${colorScheme} | ${v.id} | ${v.impact} | ${v.nodes.length} |`);
+      summary.push(`| \`${path}\` | ${device}, ${colorScheme} | ${v.id} | ${v.impact} | ${v.nodes.length} |`);
     }
   }
   await context.close();
@@ -85,9 +91,9 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   const { appendFile } = await import('node:fs/promises');
   const body = failures
     ? ['## Accessibility check failed', '', '| Page | Mode | Rule | Impact | Elements |', '|---|---|---|---|---|', ...summary].join('\n')
-    : `## Accessibility check passed\n\n${pages.length} pages, light and dark mode, WCAG 2.1 AA.`;
+    : `## Accessibility check passed\n\n${pages.length} pages, light and dark mode, desktop and phone width, WCAG 2.2 AA.`;
   await appendFile(process.env.GITHUB_STEP_SUMMARY, body + '\n');
 }
 
-console.log(failures ? `\n${failures} accessibility violation(s).` : `\nAll ${pages.length} pages pass in light and dark mode.`);
+console.log(failures ? `\n${failures} accessibility violation(s).` : `\nAll ${pages.length} pages pass in light and dark mode, at desktop and phone width.`);
 process.exit(failures ? 1 : 0);

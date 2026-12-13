@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/csp.mjs",
     "preview": "astro preview",
     "a11y": "node scripts/a11y.mjs",
     "cv": "node scripts/cv-pdf.mjs"

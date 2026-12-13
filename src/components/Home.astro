@@ -13,6 +13,7 @@ import Tr from './Tr.astro';
 import When from './When.astro';
 import { featuredPapers } from '../data/featured-papers';
 import { NAME, langOf, t } from '../i18n';
+import { PAGE_SOURCES, lastModified } from '../lastmod.mjs';
 
 const lang = langOf(Astro.url);
 const en = lang === 'en';
@@ -26,6 +27,7 @@ const profile = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
   url: new URL(Astro.url.pathname, Astro.site).href,
+  dateModified: lastModified(PAGE_SOURCES.home),
   inLanguage: lang,
   mainEntity: {
     '@type': 'Person',

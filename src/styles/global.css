@@ -173,12 +173,16 @@ strong { font-weight: 600; }
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.1rem;
+  gap: 0 1.1rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
+/* Padding instead of row gap: each link is at least 24px tall to tap
+   (WCAG 2.2 target size). */
 .links a {
+  display: inline-block;
+  padding-block: 0.2rem;
   font-size: 0.92rem;
   font-weight: 500;
   white-space: nowrap;
@@ -276,11 +280,14 @@ strong { font-weight: 600; }
   overflow-x: auto;
   list-style: none;
   margin: 0;
-  padding: 0.6rem 0;
+  padding: 0.3rem 0;
   scrollbar-width: none;
 }
 .toc li { counter-increment: nav; }
+/* Padding instead of list padding: each link is at least 24px tall to tap. */
 .toc a {
+  display: inline-block;
+  padding-block: 0.3rem;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.85rem;

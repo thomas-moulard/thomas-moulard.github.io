@@ -73,7 +73,21 @@ const years = Array.from({ length: endYear - START_YEAR + 1 }, (_, i) => START_Y
   </div>
 </div>
 
+<script>
+  // On phones the chart scrolls sideways: make it focusable then, so keyboard
+  // users can scroll it with the arrow keys (WCAG 2.1.1).
+  for (const chart of document.querySelectorAll<HTMLElement>('.ct')) {
+    const update = () => {
+      if (chart.scrollWidth > chart.clientWidth) chart.tabIndex = 0;
+      else chart.removeAttribute('tabindex');
+    };
+    update();
+    addEventListener('resize', update);
+  }
+</script>
+
 <style>
+  .ct:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .ct {
     --c-industry: var(--accent);
     --c-research: #b45309; /* white labels need 4.5:1 */

@@ -7,7 +7,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
 import {
-  SITE_TITLE, SITE_ROLE, SITE_ROLE_FR, SITE_ROLE_JA, SITE_DESCRIPTION, SITE_DESCRIPTION_FR, SITE_DESCRIPTION_JA, AVATAR_SMALL, OG_IMAGE,
+  SITE_TITLE, SITE_ROLE, SITE_ROLE_FR, SITE_ROLE_JA, SITE_DESCRIPTION, SITE_DESCRIPTION_FR, SITE_DESCRIPTION_JA, OG_IMAGE,
   GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION, GA_MEASUREMENT_ID,
 } from '../consts';
 import { getPosts } from '../posts';
@@ -118,7 +118,7 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
       </ul>
     </nav>
     <header class="site-header">
-      <img class="avatar" src={AVATAR_SMALL} width="120" height="120" alt={t(lang, 'Portrait of Thomas Moulard', 'Portrait de Thomas Moulard', 'ムラー\u3000トマの写真')}>
+      <img class="avatar" src="/avatar-120.webp" srcset="/avatar-240.webp 2x" width="120" height="120" alt={t(lang, 'Portrait of Thomas Moulard', 'Portrait de Thomas Moulard', 'ムラー\u3000トマの写真')}>
       <div>
         <h1>{name}</h1>
         {lang === 'ja' && <p class="name-latin" lang="en">{NAME.en}</p>}
@@ -140,7 +140,7 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
   ) : (
     <header class="site-header compact">
       <a class="home" href="/">
-        <img class="avatar" src={AVATAR_SMALL} width="40" height="40" alt="">
+        <img class="avatar" src="/avatar-80.webp" width="40" height="40" alt="">
         <span>Thomas Moulard</span>
       </a>
       <nav aria-label="Site">

@@ -1,7 +1,7 @@
 name: Build check
 
-# Builds the site and runs the accessibility check (axe-core, WCAG 2.1 AA,
-# light and dark mode) on every push and pull request. On master this runs
+# Builds the site and runs the accessibility check (axe-core, WCAG 2.2 AA,
+# light and dark mode, desktop and phone width) on every push and pull request. On master this runs
 # alongside deploy.yml: it does not block the deploy, but a failure shows on
 # the commit and in the run summary.
 on:
@@ -17,6 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Full history: page dates come from git (src/lastmod.mjs).
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
