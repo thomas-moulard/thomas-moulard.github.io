@@ -121,6 +121,7 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
       <img class="avatar" src={AVATAR_SMALL} width="120" height="120" alt={t(lang, 'Portrait of Thomas Moulard', 'Portrait de Thomas Moulard', 'ムラー\u3000トマの写真')}>
       <div>
         <h1>{name}</h1>
+        {lang === 'ja' && <p class="name-latin" lang="en">{NAME.en}</p>}
         <p class="tagline">{t(lang, 'Engineering leader. Simulation, autonomous vehicles and robotics.',
                                   "Responsable d'ingénierie. Simulation, véhicules autonomes et robotique.",
                                   'エンジニアリングリーダー。シミュレーション、自動運転、ロボティクス。')}</p>
