@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
 import CareerTimeline from '../components/CareerTimeline.astro';
+import { featuredPapers, CITATIONS_AS_OF } from '../data/featured-papers';
 ---
 <Base ogType="profile">
   <script type="application/ld+json" slot="head" is:inline>
@@ -291,6 +292,27 @@ import CareerTimeline from '../components/CareerTimeline.astro';
 
     <section id="publications" aria-labelledby="publications-title">
       <h2 id="publications-title">Publications and patents</h2>
+      <h3>Most cited</h3>
+      <ol class="featured">
+        {featuredPapers.map((p) => (
+          <li>
+            <span class="cites"><strong>{p.citations}</strong> citations</span>
+            <cite>{p.title}</cite>
+            <span class="authors">{p.authors}.</span>
+            <span class="venue">{p.venue} {p.year}</span>
+            <span class="ref-links">
+              {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p class="featured-note">
+        Citation counts from
+        <a href="https://scholar.google.com/citations?user=HDaEXIMAAAAJ">Google Scholar</a>,
+        {new Date(CITATIONS_AS_OF).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}.
+      </p>
+
+      <h3>All publications</h3>
       <ul class="refs">
         <li>
           <cite>Developing Production-Grade Applications with ROS&nbsp;2</cite>
@@ -321,6 +343,16 @@ import CareerTimeline from '../components/CareerTimeline.astro';
           </span>
         </li>
         <li>
+          <cite>Real-time Smooth Task Transitions for Hierarchical Inverse Kinematics</cite>
+          <span class="authors">G. Jarquín, A. Escande, G. Arechavaleta, T. Moulard, E. Yoshida, V. Parra-Vega.</span>
+          <span class="venue">IEEE-RAS International Conference on Humanoid Robots (Humanoids 2013),
+            pages 528–533. Atlanta, USA, 2013.</span>
+          <span class="ref-links">
+            <a href="https://doi.org/10.1109/HUMANOIDS.2013.7030024">DOI</a>
+            <a href="https://staff.aist.go.jp/e.yoshida/papers/Jarquin_smoothSwaps_humanoids2013.pdf">PDF</a>
+          </span>
+        </li>
+        <li>
           <cite>Optimization-based Motion Retargeting Integrating Spatial and Dynamic Constraints for Humanoid</cite>
           <span class="authors">T. Moulard, E. Yoshida, S. Nakaoka.</span>
           <span class="venue">International Symposium on Robotics (ISR 2013). Seoul, South Korea, 2013.</span>
@@ -333,7 +365,11 @@ import CareerTimeline from '../components/CareerTimeline.astro';
           <cite>A General Tactile Approach for Grasping Unknown Objects with a Humanoid Robot</cite>
           <span class="authors">P. Mittendorfer, E. Yoshida, T. Moulard, G. Cheng.</span>
           <span class="venue">IEEE/RSJ International Conference on Intelligent Robots and
-            Systems (IROS 2013). Tokyo, Japan, 2013.</span>
+            Systems (IROS 2013), pages 4747–4752. Tokyo, Japan, 2013.</span>
+          <span class="ref-links">
+            <a href="https://doi.org/10.1109/IROS.2013.6697040">DOI</a>
+            <a href="https://staff.aist.go.jp/e.yoshida/papers/MittendorferIROS2013.pdf">PDF</a>
+          </span>
         </li>
         <li>
           <cite>RobOptim: an Optimization Framework for Robotics</cite>

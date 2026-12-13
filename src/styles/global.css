@@ -305,6 +305,36 @@ main > section:first-child h2 { margin-top: 2rem; }
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
+/* Most cited papers, above the full list */
+.featured {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+.featured > li {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 6px;
+}
+.featured .cites {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.featured .cites strong { font-size: 1.5rem; color: var(--accent); font-weight: 600; margin-right: 0.2rem; }
+.featured cite { font-style: normal; font-weight: 600; }
+.featured .authors,
+.featured .venue { display: block; color: var(--muted); font-size: 0.95rem; }
+.featured .ref-links { margin-top: auto; padding-top: 0.5rem; }
+.featured-note { color: var(--muted); font-size: 0.85rem; margin-top: 0.25rem; }
+
 /* Publications and patents */
 .refs { list-style: none; padding: 0; margin: 0; }
 .refs > li {
