@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
 import CareerTimeline from '../components/CareerTimeline.astro';
-import { featuredPapers, CITATIONS_AS_OF } from '../data/featured-papers';
+import { featuredPapers } from '../data/featured-papers';
 ---
 <Base ogType="profile">
   <script type="application/ld+json" slot="head" is:inline>
@@ -292,11 +292,10 @@ import { featuredPapers, CITATIONS_AS_OF } from '../data/featured-papers';
 
     <section id="publications" aria-labelledby="publications-title">
       <h2 id="publications-title">Publications and patents</h2>
-      <h3>Most cited</h3>
+      <h3>Selected papers</h3>
       <ol class="featured">
         {featuredPapers.map((p) => (
           <li>
-            <span class="cites"><strong>{p.citations}</strong> citations</span>
             <cite>{p.title}</cite>
             <span class="authors">{p.authors}.</span>
             <span class="venue">{p.venue} {p.year}</span>
@@ -306,11 +305,6 @@ import { featuredPapers, CITATIONS_AS_OF } from '../data/featured-papers';
           </li>
         ))}
       </ol>
-      <p class="featured-note">
-        Citation counts from
-        <a href="https://scholar.google.com/citations?user=HDaEXIMAAAAJ">Google Scholar</a>,
-        {new Date(CITATIONS_AS_OF).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}.
-      </p>
 
       <h3>All publications</h3>
       <ul class="refs">
