@@ -12,7 +12,7 @@ import CareerTimeline from './CareerTimeline.astro';
 import Tr from './Tr.astro';
 import When from './When.astro';
 import { featuredPapers } from '../data/featured-papers';
-import { langOf, t } from '../i18n';
+import { NAME, langOf, t } from '../i18n';
 
 const lang = langOf(Astro.url);
 const en = lang === 'en';
@@ -30,7 +30,8 @@ const profile = {
   mainEntity: {
     '@type': 'Person',
     '@id': 'https://moulard.net/#person',
-    name: 'Thomas Moulard',
+    name: NAME[lang],
+    alternateName: lang === 'ja' ? NAME.en : NAME.ja,
     url: 'https://moulard.net/',
     image: 'https://moulard.net/avatar.jpg',
     jobTitle: 'Senior Manager, AI/ML Engineering',

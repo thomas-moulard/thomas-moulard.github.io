@@ -11,7 +11,7 @@ import {
   GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION, GA_MEASUREMENT_ID,
 } from '../consts';
 import { getPosts } from '../posts';
-import { HOME, LANGS, LANG_NAME, OG_LOCALE, langOf, t } from '../i18n';
+import { HOME, LANGS, LANG_NAME, NAME, OG_LOCALE, langOf, t } from '../i18n';
 
 interface Props {
   title?: string;
@@ -32,8 +32,9 @@ const {
 const lang = langOf(Astro.url);
 const isHome = LANGS.some((l) => Astro.url.pathname === HOME[l]);
 const role = t(lang, SITE_ROLE, SITE_ROLE_FR, SITE_ROLE_JA);
-const homeTitle = `${SITE_TITLE} · ${role}`;
-const fullTitle = title ? `${title} · ${SITE_TITLE}` : homeTitle;
+const name = NAME[lang];
+const homeTitle = `${name} · ${role}`;
+const fullTitle = title ? `${title} · ${name}` : homeTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(OG_IMAGE, Astro.site);
 const hasBlog = (await getPosts()).length > 0;
@@ -46,7 +47,7 @@ const desc = description ?? t(lang, SITE_DESCRIPTION, SITE_DESCRIPTION_FR, SITE_
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={desc}>
-  <meta name="author" content="Thomas Moulard">
+  <meta name="author" content={name}>
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f7f6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1312" media="(prefers-color-scheme: dark)">
@@ -66,7 +67,7 @@ const desc = description ?? t(lang, SITE_DESCRIPTION, SITE_DESCRIPTION_FR, SITE_
 
   <meta property="og:type" content={ogType}>
   <meta property="og:url" content={canonical}>
-  <meta property="og:site_name" content={SITE_TITLE}>
+  <meta property="og:site_name" content={name}>
   <meta property="og:locale" content={OG_LOCALE[lang]}>
   {isHome && LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]}>)}
   <meta property="og:title" content={title ?? homeTitle}>
@@ -74,7 +75,7 @@ const desc = description ?? t(lang, SITE_DESCRIPTION, SITE_DESCRIPTION_FR, SITE_
   <meta property="og:image" content={ogImage}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content={`Thomas Moulard, ${role}`}>
+  <meta property="og:image:alt" content={`${name}${t(lang, ', ', ', ', '、')}${role}`}>
   {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()}>}
   <meta name="twitter:card" content="summary_large_image">
   {noindex && <meta name="robots" content="noindex">}
@@ -117,9 +118,9 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
       </ul>
     </nav>
     <header class="site-header">
-      <img class="avatar" src={AVATAR_SMALL} width="120" height="120" alt={t(lang, 'Portrait of Thomas Moulard', 'Portrait de Thomas Moulard', 'Thomas Moulard の写真')}>
+      <img class="avatar" src={AVATAR_SMALL} width="120" height="120" alt={t(lang, 'Portrait of Thomas Moulard', 'Portrait de Thomas Moulard', 'ムラー\u3000トマの写真')}>
       <div>
-        <h1>Thomas Moulard</h1>
+        <h1>{name}</h1>
         <p class="tagline">{t(lang, 'Engineering leader. Simulation, autonomous vehicles and robotics.',
                                   "Responsable d'ingénierie. Simulation, véhicules autonomes et robotique.",
                                   'エンジニアリングリーダー。シミュレーション、自動運転、ロボティクス。')}</p>
@@ -206,7 +207,7 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
   )}
 
   <footer class="site-footer">
-    <p>© {new Date().getFullYear()} Thomas Moulard</p>
+    <p>© {new Date().getFullYear()} {name}</p>
     {GA_MEASUREMENT_ID && (
       lang === 'ja' ? (
         <p class="privacy">このサイトでは、許可いただいた場合に限り、訪問数の計測に

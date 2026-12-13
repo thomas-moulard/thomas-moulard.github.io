@@ -4,7 +4,7 @@ export const SITE_DESCRIPTION =
 export const SITE_DESCRIPTION_FR =
   "Thomas Moulard dirige des équipes d'ingénierie qui développent des outils de simulation et de test pour les véhicules autonomes, aujourd'hui chez General Motors.";
 export const SITE_DESCRIPTION_JA =
-  'Thomas Moulard は、自動運転車向けのシミュレーション・テストツールを開発するエンジニアリングチームを率いています。現在は General Motors に所属しています。';
+  'ムラー　トマは、自動運転車向けのシミュレーション・テストツールを開発するエンジニアリングチームを率いています。現在は General Motors に所属しています。';
 /** Role shown after the name in the home page title and in link previews. */
 export const SITE_ROLE = 'Senior Engineering Manager at General Motors';
 export const SITE_ROLE_FR = 'Senior Engineering Manager chez General Motors';

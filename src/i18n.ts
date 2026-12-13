@@ -13,6 +13,10 @@ export const HOME: Record<Lang, string> = { en: '/', fr: '/fr/', ja: '/ja/' };
 /** Each language's name, written in that language (for the language links). */
 export const LANG_NAME: Record<Lang, string> = { en: 'English', fr: 'Français', ja: '日本語' };
 
+/** Thomas's name in each language. In Japanese it is always ムラー　トマ
+ * (family name first, full-width space), as Thomas asked. */
+export const NAME: Record<Lang, string> = { en: 'Thomas Moulard', fr: 'Thomas Moulard', ja: 'ムラー\u3000トマ' };
+
 /** Open Graph locale of each language. */
 export const OG_LOCALE: Record<Lang, string> = { en: 'en_US', fr: 'fr_FR', ja: 'ja_JP' };
 
