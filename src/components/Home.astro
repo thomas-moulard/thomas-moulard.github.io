@@ -1,0 +1,747 @@
+---
+// The home page, in English (/) and French (/fr/).
+//
+// Each piece of English text has its French translation right next to it:
+// <Tr> blocks for HTML, t(lang, 'English', 'Français') for attributes and
+// short strings. When you change English text, change the French next to it.
+// Names, titles of papers and talks, and links are shared by both pages.
+import Base from '../layouts/Base.astro';
+import Video from './Video.astro';
+import CareerTimeline from './CareerTimeline.astro';
+import Tr from './Tr.astro';
+import When from './When.astro';
+import { featuredPapers } from '../data/featured-papers';
+import { langOf, t } from '../i18n';
+
+const lang = langOf(Astro.url);
+const fr = lang === 'fr';
+---
+<Base ogType="profile">
+  <script type="application/ld+json" slot="head" is:inline>
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Thomas Moulard",
+    "url": "https://moulard.net/",
+    "image": "https://moulard.net/avatar.jpg",
+    "jobTitle": "Senior Manager, AI/ML Engineering",
+    "worksFor": { "@type": "Organization", "name": "General Motors" },
+    "knowsAbout": [
+      "Simulation",
+      "Autonomous vehicles",
+      "Robotics",
+      "ROS 2",
+      "Engineering leadership"
+    ],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Institut National Polytechnique de Toulouse" },
+      { "@type": "CollegeOrUniversity", "name": "EPITA" }
+    ],
+    "sameAs": [
+      "https://github.com/thomas-moulard",
+      "https://www.linkedin.com/in/moulard",
+      "https://scholar.google.com/citations?user=HDaEXIMAAAAJ"
+    ]
+  }
+  </script>
+
+  <nav slot="nav" class="toc" aria-label={t(lang, 'Sections', 'Sections')}>
+    <ul>
+      <li><a href="#about">{t(lang, 'About', 'À propos')}</a></li>
+      <li><a href="#timeline">{t(lang, 'Timeline', 'Chronologie')}</a></li>
+      <li><a href="#experience">{t(lang, 'Experience', 'Expérience')}</a></li>
+      <li><a href="#open-source">{t(lang, 'Open source', 'Open source')}</a></li>
+      <li><a href="#talks">{t(lang, 'Talks', 'Conférences')}</a></li>
+      <li><a href="#publications">{t(lang, 'Publications', 'Publications')}</a></li>
+    </ul>
+  </nav>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">{t(lang, 'About', 'À propos')}</h2>
+
+      <Tr>
+        <p>
+          I lead engineering teams that build simulation and testing tools for
+          autonomous vehicles. At <strong>General Motors</strong>, I run the
+          ScenarioKit organization, which builds the platform GM engineers use
+          to create simulation tests for ADAS and autonomous driving.
+        </p>
+        <p slot="fr">
+          Je dirige des équipes d'ingénierie qui développent des outils de
+          simulation et de test pour les véhicules autonomes. Chez
+          <strong>General Motors</strong>, je suis responsable de l'organisation
+          ScenarioKit, qui fournit la plateforme avec laquelle les ingénieurs de
+          GM créent leurs tests en simulation pour l'aide à la conduite (ADAS)
+          et la conduite autonome.
+        </p>
+      </Tr>
+
+      <Tr>
+        <p>
+          Before GM, I worked on autonomous vehicles at Cruise, robotics at
+          AWS, augmented reality at Google and robotics at X. I started as a
+          robotics researcher on humanoid robots in France and Japan. Across
+          these roles, my focus has been turning promising prototypes into
+          products that are safe and reliable.
+        </p>
+        <p slot="fr">
+          Avant GM, j'ai travaillé sur les véhicules autonomes chez Cruise, la
+          robotique chez AWS, la réalité augmentée chez Google et la robotique
+          chez X. J'ai commencé comme chercheur en robotique, sur des robots
+          humanoïdes, en France et au Japon. Dans tous ces postes, mon objectif
+          a été de transformer des prototypes prometteurs en produits sûrs et
+          fiables.
+        </p>
+      </Tr>
+
+      <Tr>
+        <p>
+          Languages: French (native), English (full professional proficiency),
+          Japanese (<abbr title="Japanese-Language Proficiency Test">JLPT</abbr> N2, 2016).
+        </p>
+        <p slot="fr">
+          Langues : français (langue maternelle), anglais (courant, niveau
+          professionnel), japonais (<abbr title="Japanese-Language Proficiency Test">JLPT</abbr> N2, 2016).
+        </p>
+      </Tr>
+
+      <Tr>
+        <p class="contact-line">
+          Contact: message me on <a href="https://www.linkedin.com/in/moulard">LinkedIn</a><span class="print-only">
+          (linkedin.com/in/moulard)</span>.
+        </p>
+        <p class="contact-line" slot="fr">
+          Contact : écrivez-moi sur <a href="https://www.linkedin.com/in/moulard">LinkedIn</a><span class="print-only">
+          (linkedin.com/in/moulard)</span>.
+        </p>
+      </Tr>
+    </section>
+
+    <section id="timeline" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">{t(lang, 'Timeline', 'Chronologie')}</h2>
+      <CareerTimeline />
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">{t(lang, 'Experience', 'Expérience')}</h2>
+
+      <ol class="timeline">
+        <li>
+          <When start="2026-01" />
+          <div>
+            <h3>Senior Manager, AI/ML Engineering, ScenarioKit</h3>
+            <p class="org"><a href="https://www.gm.com/">General Motors</a> · {t(lang, 'San Francisco Bay Area', 'Baie de San Francisco')}</p>
+            <Tr>
+              <p>I lead ScenarioKit, the scenario creation platform for GM's
+                ADAS and autonomy organization. Engineers use it to create
+                simulation tests, either by replaying road data or by
+                generating synthetic data. I manage one engineering manager
+                and 14 engineers.</p>
+              <p slot="fr">Je dirige ScenarioKit, la plateforme de création de
+                scénarios de l'organisation ADAS et conduite autonome de GM. Les
+                ingénieurs l'utilisent pour créer des tests en simulation, soit
+                en rejouant des données enregistrées sur route, soit en générant
+                des données synthétiques. J'encadre un manager et
+                14 ingénieurs.</p>
+            </Tr>
+          </div>
+        </li>
+
+        <li>
+          <When start="2022-08" end="2026-01" />
+          <div>
+            <h3>Senior Staff Technical Lead Manager</h3>
+            <p class="org">Cruise · {t(lang, 'San Francisco Bay Area', 'Baie de San Francisco')}</p>
+            <Tr>
+              <p>I led the team that built the simulation SDK and scenario
+                generation tools used to validate Cruise's autonomous
+                vehicles. Promoted from Staff Software Engineer (2022) to
+                Staff Technical Lead Manager (2023) and Senior Staff
+                Technical Lead Manager (2024).</p>
+              <p slot="fr">J'ai dirigé l'équipe qui a développé le SDK de
+                simulation et les outils de génération de scénarios utilisés
+                pour valider les véhicules autonomes de Cruise. Promu de Staff
+                Software Engineer (2022) à Staff Technical Lead Manager (2023),
+                puis Senior Staff Technical Lead Manager (2024).</p>
+            </Tr>
+            <Tr>
+              <p>Cruise built a driverless ride-hailing service with robotaxis
+                based on the Chevrolet Bolt, and developed the Origin, a
+                vehicle with no steering wheel or pedals.</p>
+              <p slot="fr">Cruise a créé un service de VTC sans chauffeur avec
+                des robotaxis basés sur la Chevrolet Bolt, et a développé
+                l'Origin, un véhicule sans volant ni pédales.</p>
+            </Tr>
+            <div class="role-media">
+              <Video id="X3E7p4S_1m4"
+                       title={t(lang, 'Cruise driverless Chevrolet Bolt',
+                                'Chevrolet Bolt sans chauffeur de Cruise')}
+                       caption={t(lang, 'The Cruise robotaxi based on the Chevrolet Bolt.',
+                                  'Le robotaxi de Cruise basé sur la Chevrolet Bolt.')} />
+              <Video id="tV1aRN9TOSw"
+                       title={t(lang, 'The Cruise Origin, an autonomous shuttle with no pedals or steering wheel',
+                                "L'Origin de Cruise, une navette autonome sans pédales ni volant")}
+                       caption={t(lang, 'The Cruise Origin.', "L'Origin de Cruise.")} />
+            </div>
+          </div>
+        </li>
+
+        <li id="aws">
+          <When start="2018-11" end="2022-08" />
+          <div>
+            <h3>Senior Software Engineer</h3>
+            <p class="org"><a href="https://aws.amazon.com/">Amazon Web Services</a> · Sunnyvale, {t(lang, 'California', 'Californie')}</p>
+            <Tr>
+              <p>Technical lead for the API of AWS IoT RoboRunner, a service
+                to orchestrate fleets of industrial robots, through its launch
+                at re:Invent. Before that, I led AWS contributions to
+                ROS&nbsp;2 and started the ROS&nbsp;2 Tooling Working Group.
+                My ROS&nbsp;2 work
+                (<a href="https://github.com/pulls?q=author%3Athomas-moulard+org%3Aros-tooling+is%3Amerged">pull requests</a>):</p>
+              <p slot="fr">Responsable technique de l'API d'AWS IoT RoboRunner,
+                un service d'orchestration de flottes de robots industriels,
+                jusqu'à son lancement à re:Invent. Avant cela, j'ai dirigé les
+                contributions d'AWS à ROS&nbsp;2 et créé le ROS&nbsp;2 Tooling
+                Working Group. Mon travail sur ROS&nbsp;2
+                (<a href="https://github.com/pulls?q=author%3Athomas-moulard+org%3Aros-tooling+is%3Amerged">pull requests</a>)&nbsp;:</p>
+            </Tr>
+            <ul class="contrib">
+              <li><Tr><strong>Sanitizer testing for ROS&nbsp;2 core:</strong> added
+                ASan/TSan nightly CI and fixed the leaks it found<Fragment slot="fr"><strong>Tests
+                avec sanitizers pour le cœur de ROS&nbsp;2&nbsp;:</strong> CI nocturne
+                ASan/TSan et correction des fuites mémoire détectées</Fragment></Tr>
+                (<a href="https://github.com/ros2/ci/pull/279">ci#279</a>,
+                <a href="https://github.com/ros2/rcutils/pull/147">rcutils#147</a>,
+                <a href="https://github.com/ros2/rclpy/pull/326">rclpy#326</a>).</li>
+              <li><Tr><strong>Security:</strong> wrote the ROS&nbsp;2 threat model and
+                a security test framework for ROS&nbsp;2 nodes<Fragment slot="fr"><strong>Sécurité&nbsp;:</strong>
+                rédaction du modèle de menaces de ROS&nbsp;2 et d'un framework de
+                tests de sécurité pour les nœuds ROS&nbsp;2</Fragment></Tr>
+                (<a href="https://github.com/ros2/design/pull/218">design#218</a>,
+                <a href="https://github.com/aws-robotics/ROS2-SecTest/pull/6">ROS2-SecTest#6</a>).
+                <Tr>I was also an AWS Security Guardian.<Fragment slot="fr">J'étais aussi
+                AWS Security Guardian.</Fragment></Tr></li>
+              <li><Tr><strong>GitHub CI for ROS packages:</strong> extended setup-ros
+                and action-ros-ci to macOS, Windows and every supported ROS
+                distribution<Fragment slot="fr"><strong>CI GitHub pour les paquets
+                ROS&nbsp;:</strong> extension de setup-ros et action-ros-ci à macOS,
+                Windows et toutes les distributions ROS prises en charge</Fragment></Tr>
+                (<a href="https://github.com/ros-tooling/setup-ros/pull/15">setup-ros#15</a>,
+                <a href="https://github.com/ros-tooling/setup-ros/pull/38">setup-ros#38</a>,
+                <a href="https://github.com/ros-tooling/action-ros-ci/pull/37">action-ros-ci#37</a>).</li>
+              <li><Tr><strong>Coverage and linting:</strong> added C++ code coverage
+                and per-package linting to that CI, and set up CI for rosbag2<Fragment slot="fr"><strong>Couverture
+                de code et linting&nbsp;:</strong> ajout de la couverture de code C++
+                et du linting par paquet à cette CI, et mise en place de la CI de
+                rosbag2</Fragment></Tr>
+                (<a href="https://github.com/ros-tooling/action-ros-ci/pull/29">action-ros-ci#29</a>,
+                <a href="https://github.com/ros-tooling/action-ros-lint/pull/14">action-ros-lint#14</a>,
+                <a href="https://github.com/ros2/rosbag2/pull/228">rosbag2#228</a>).</li>
+              <li><Tr><strong>CI images and metrics:</strong> published ROS CI Docker
+                images and added CI success metrics for the working group
+                repositories<Fragment slot="fr"><strong>Images et métriques de
+                CI&nbsp;:</strong> publication d'images Docker de CI pour ROS et ajout
+                de métriques de réussite de la CI pour les dépôts du groupe de
+                travail</Fragment></Tr>
+                (<a href="https://github.com/ros-tooling/setup-ros-docker/pull/1">setup-ros-docker#1</a>,
+                <a href="https://github.com/ros-tooling/action-cloudwatch-metrics/pull/60">action-cloudwatch-metrics#60</a>).</li>
+              <li><Tr><strong>ARM cross-compilation:</strong> added CI and automatic
+                PyPI releases to the cross_compile tool<Fragment slot="fr"><strong>Compilation
+                croisée ARM&nbsp;:</strong> ajout de la CI et de la publication
+                automatique sur PyPI à l'outil cross_compile</Fragment></Tr>
+                (<a href="https://github.com/ros-tooling/cross_compile/pull/26">cross_compile#26</a>,
+                <a href="https://github.com/ros-tooling/cross_compile/pull/61">cross_compile#61</a>).</li>
+              <li><Tr><strong>Windows packaging:</strong> added Windows dependency
+                packages for ROS&nbsp;2<Fragment slot="fr"><strong>Paquets
+                Windows&nbsp;:</strong> ajout de paquets Windows pour les dépendances
+                de ROS&nbsp;2</Fragment></Tr>
+                (<a href="https://github.com/ros2/choco-packages/pull/9">choco-packages#9</a>).</li>
+            </ul>
+          </div>
+        </li>
+
+        <li>
+          <When start="2017-01" end="2018-11" />
+          <div>
+            <h3>Senior Software Engineer</h3>
+            <p class="org"><a href="https://www.google.com/">Google</a> · Mountain View, {t(lang, 'California', 'Californie')}</p>
+            <Tr>
+              <p>Built Gargantua, an internal platform to ingest data, run
+                tests and compute metrics at scale, used to evaluate the
+                localization algorithms behind ARCore and Google's virtual
+                reality products.</p>
+              <p slot="fr">J'ai développé Gargantua, une plateforme interne pour
+                ingérer des données, exécuter des tests et calculer des
+                métriques à grande échelle, utilisée pour évaluer les
+                algorithmes de localisation d'ARCore et des produits de réalité
+                virtuelle de Google.</p>
+            </Tr>
+            <div class="role-media">
+              <Video id="ttdPqly4OF8"
+                       title={t(lang, 'ARCore: augmented reality at Android scale',
+                                "ARCore : la réalité augmentée à l'échelle d'Android")}
+                       caption={t(lang, "ARCore, Google's augmented reality platform for Android. Video by Google.",
+                                  'ARCore, la plateforme de réalité augmentée de Google pour Android. Vidéo de Google.')} />
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <When start="2014-08" end="2016-09" />
+          <div>
+            <h3>Software Engineer &amp; Roboticist</h3>
+            <p class="org"><a href="https://x.company/">X, the moonshot factory</a> · Tokyo, {t(lang, 'Japan', 'Japon')}</p>
+            <Tr>
+              <p>Built robotics middleware and developer tooling: data logging
+                and playback, time series tools, and cloud processing of robot
+                data with Cloud Dataflow and Apache Beam.</p>
+              <p slot="fr">J'ai développé un middleware robotique et des outils
+                pour les développeurs : enregistrement et relecture de données,
+                outils pour les séries temporelles, et traitement dans le cloud
+                des données des robots avec Cloud Dataflow et Apache Beam.</p>
+            </Tr>
+            <div class="role-media">
+              <Video id="iyZE0psQsX0"
+                       title={t(lang, 'Video from my time at X in Tokyo',
+                                'Vidéo de mon passage chez X à Tokyo')}
+                       caption={t(lang, 'From my time at X in Tokyo.',
+                                  'Mon passage chez X à Tokyo.')} />
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <When start="2012-11" end="2014-06" />
+          <div>
+            <h3>{t(lang, 'Postdoctoral Researcher (JSPS Postdoctoral Fellowship)',
+                    'Chercheur postdoctoral (bourse postdoctorale de la JSPS)')}</h3>
+            <p class="org"><a href={t(lang, 'https://www.aist.go.jp/index_en.html', 'https://www.aist.go.jp/')}><abbr title="National Institute of Advanced Industrial Science and Technology / 産業技術総合研究所">AIST</abbr></a>, JRL · Tsukuba, {t(lang, 'Japan', 'Japon')}</p>
+            <Tr>
+              <p><em>Themes:</em> walking assistive device, exoskeleton,
+                numerical optimization.</p>
+              <p slot="fr"><em>Thèmes&nbsp;:</em> dispositif d'assistance à la
+                marche, exosquelette, optimisation numérique.</p>
+            </Tr>
+            <Tr>
+              <p><em>Software:</em> <a href="https://github.com/roboptim">RobOptim</a>,
+                a numerical optimization framework for robotics.</p>
+              <p slot="fr"><em>Logiciel&nbsp;:</em> <a href="https://github.com/roboptim">RobOptim</a>,
+                un framework d'optimisation numérique pour la robotique.</p>
+            </Tr>
+            <p><em>{t(lang, 'With:', 'Avec :')}</em> Eiichi Yoshida, Abderrahmane Kheddar.</p>
+          </div>
+        </li>
+
+        <li>
+          <When start="2009-10" end="2012-10" />
+          <div>
+            <h3>{t(lang, 'PhD in Robotics', 'Doctorat en robotique')}</h3>
+            <p class="org"><a href="https://www.laas.fr/"><abbr title="Laboratoire d'Analyse et d'Architecture des Systèmes">LAAS</abbr>-CNRS</a>, {t(lang, 'Gepetto team', 'équipe Gepetto')} · Toulouse, France</p>
+            <Tr>
+              <p>PhD in Robotics, Institut National Polytechnique de Toulouse,
+                under the supervision of Dr. Florent Lamiraux. My research
+                dealt with trajectory execution, numerical optimization and
+                software architecture for humanoid robots. I continued this
+                work as a postdoctoral researcher at AIST in Japan.</p>
+              <p slot="fr">Doctorat en robotique de l'Institut National
+                Polytechnique de Toulouse, sous la direction de Florent
+                Lamiraux. Mes recherches portaient sur l'exécution de
+                trajectoires, l'optimisation numérique et l'architecture
+                logicielle des robots humanoïdes. J'ai poursuivi ces travaux en
+                postdoctorat à l'AIST, au Japon.</p>
+            </Tr>
+            <Tr>
+              <p><em>Themes:</em> trajectory execution on the HRP-2 humanoid robot,
+                robotics architecture, computer vision.</p>
+              <p slot="fr"><em>Thèmes&nbsp;:</em> exécution de trajectoires sur le
+                robot humanoïde HRP-2, architecture robotique, vision par
+                ordinateur.</p>
+            </Tr>
+            <p><Tr><em>Software:</em> ROS contributor and evangelist (ROS@LAAS,
+              ROS REP 120): work on the URDF parser<Fragment slot="fr"><em>Logiciel&nbsp;:</em>
+              contributeur et promoteur de ROS (ROS@LAAS, ROS REP 120)&nbsp;:
+              travail sur le parseur URDF</Fragment></Tr>
+              (<a href="https://github.com/ros/urdfdom/commits?author=thomas-moulard">urdfdom</a>)
+              {t(lang, 'and', 'et')} console_bridge
+              (<a href="https://github.com/ros/console_bridge/pull/9">console_bridge#9</a>),
+              <Tr>and maintainer of vision_visp, the ViSP ROS wrapper<Fragment slot="fr">et
+              mainteneur de vision_visp, l'interface ROS de ViSP</Fragment></Tr>
+              (<a href="https://github.com/ros/rosdistro/pull/3442">rosdistro#3442</a>).</p>
+            <p><em>{t(lang, 'With:', 'Avec :')}</em> Florent Lamiraux, Olivier Stasse, Nicolas Mansard,
+              Éric Marchand, Claire Dune, Nicolas Perrin, Duong Dang,
+              Antonio El-Khoury, Léo Baudouin.</p>
+            <Tr>
+              <p><em>Media:</em> the French documentary
+                <a href="https://www.dailymotion.com/video/xsrjhg" lang="fr">Vivre avec les robots</a>
+                <span class="tag">fr</span> (<a href="https://www.imdb.com/title/tt2656204/">IMDb</a>),
+                on robotics research and innovation; and a practical lesson on the
+                anatomy of a humanoid robot, with demonstrations on HRP-2, for
+                Jean-Paul Laumond's lectures at the Collège de France (2011–2012).</p>
+              <p slot="fr"><em>Médias&nbsp;:</em> le documentaire
+                <a href="https://www.dailymotion.com/video/xsrjhg"><cite>Vivre avec les robots</cite></a>
+                (<a href="https://www.imdb.com/title/tt2656204/">IMDb</a>),
+                sur la recherche et l'innovation en robotique, et une séance
+                pratique sur l'anatomie d'un robot humanoïde, avec des
+                démonstrations sur HRP-2, pour le cours de Jean-Paul Laumond au
+                Collège de France (2011–2012).</p>
+            </Tr>
+            <div class="role-media">
+              <Video id="cUZ0nNiPs70"
+                       title={t(lang, 'HRP-2 humanoid robot walking across a floor cluttered with toys',
+                                'Le robot humanoïde HRP-2 traversant un sol encombré de jouets')}
+                       caption={t(lang, 'HRP-2 navigating a floor cluttered with toys.',
+                                  'HRP-2 se déplaçant sur un sol encombré de jouets.')} />
+              <Video id="GE_3JXfeS5o"
+                       title={t(lang, 'HRP-2 humanoid robot replanning its steps to cross 3D obstacles',
+                                'Le robot humanoïde HRP-2 replanifiant ses pas pour franchir des obstacles 3D')}
+                       caption={t(lang, 'HRP-2 dynamically replanning to traverse 3D obstacles.',
+                                  'HRP-2 replanifiant ses pas en temps réel pour franchir des obstacles 3D.')} />
+            </div>
+          </div>
+        </li>
+
+      </ol>
+
+      <h3>{t(lang, 'Earlier', 'Auparavant')}</h3>
+      <Tr>
+        <ul class="earlier">
+          <li>2009: Research assistant, <abbr title="National Institute of Advanced Industrial Science and Technology">AIST</abbr>
+            JRL, Tsukuba, Japan (numerical optimization, path planning).</li>
+          <li>2008–2009: Master's student, <abbr title="Master Parisien de Recherche en Informatique">MPRI</abbr>,
+            Université Paris Diderot.</li>
+          <li>2008: Visiting research assistant with Laurent Itti,
+            <a href="https://ilab.usc.edu/">iLab</a>, University of Southern California.</li>
+          <li>2007: Part-time R&amp;D engineer, GOSTAI (now part of Aldebaran
+            Robotics), Paris (programming language design, robotics architecture).</li>
+          <li>2002–2008: Master in Computer Science,
+            <a href="https://www.epita.fr/">EPITA</a>, Paris, and student researcher at
+            <a href="https://www.lrde.epita.fr/"><abbr title="Laboratoire de Recherche et Développement de l'EPITA">LRDE</abbr></a>.</li>
+          <li>2001–2007: President of the Games Creators Network, a French
+            non-profit for amateur game developers.</li>
+        </ul>
+        <ul class="earlier" slot="fr">
+          <li>2009&nbsp;: assistant de recherche, <abbr title="National Institute of Advanced Industrial Science and Technology">AIST</abbr>
+            JRL, Tsukuba, Japon (optimisation numérique, planification de trajectoires).</li>
+          <li>2008–2009&nbsp;: master <abbr title="Master Parisien de Recherche en Informatique">MPRI</abbr>,
+            Université Paris Diderot.</li>
+          <li>2008&nbsp;: assistant de recherche invité dans l'équipe de Laurent Itti,
+            <a href="https://ilab.usc.edu/">iLab</a>, University of Southern California.</li>
+          <li>2007&nbsp;: ingénieur R&amp;D à temps partiel, GOSTAI (aujourd'hui
+            intégrée à Aldebaran Robotics), Paris (conception de langages de
+            programmation, architecture robotique).</li>
+          <li>2002–2008&nbsp;: diplôme d'ingénieur en informatique,
+            <a href="https://www.epita.fr/">EPITA</a>, Paris, et étudiant chercheur au
+            <a href="https://www.lrde.epita.fr/"><abbr title="Laboratoire de Recherche et Développement de l'EPITA">LRDE</abbr></a>.</li>
+          <li>2001–2007&nbsp;: président du Games Creators Network, une
+            association française de développeurs de jeux vidéo amateurs.</li>
+        </ul>
+      </Tr>
+    </section>
+
+    <section id="open-source" aria-labelledby="open-source-title">
+      <h2 id="open-source-title">{t(lang, 'Open source', 'Open source')}</h2>
+      <Tr>
+        <p>I have worked in the open since my PhD, first on research software
+          for humanoid robots, then on ROS&nbsp;2 at AWS. Counts are from
+          <a href="https://github.com/thomas-moulard">GitHub</a> as of December 2026.</p>
+        <p slot="fr">Je travaille en open source depuis ma thèse, d'abord sur
+          des logiciels de recherche pour robots humanoïdes, puis sur ROS&nbsp;2
+          chez AWS. Chiffres issus de
+          <a href="https://github.com/thomas-moulard">GitHub</a> en décembre 2026.</p>
+      </Tr>
+      <ul class="refs">
+        <li>
+          <cite>ROS&nbsp;2</cite>
+          <Tr>
+            <span class="venue">2018–2022.
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aros-tooling%20org%3Aros2%20is%3Apr%20is%3Amerged&type=pullrequests">235 merged pull requests</a>
+              and <a href="https://github.com/search?q=reviewed-by%3Athomas-moulard%20org%3Aros-tooling%20org%3Aros2%20is%3Apr%20-author%3Athomas-moulard&type=pullrequests">379 reviews</a>
+              in ros-tooling and ros2. Started the ROS&nbsp;2 Tooling Working Group.
+              <a href="#aws">Details under AWS</a>.</span>
+            <span class="venue" slot="fr">2018–2022.
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aros-tooling%20org%3Aros2%20is%3Apr%20is%3Amerged&type=pullrequests">235 pull requests fusionnées</a>
+              et <a href="https://github.com/search?q=reviewed-by%3Athomas-moulard%20org%3Aros-tooling%20org%3Aros2%20is%3Apr%20-author%3Athomas-moulard&type=pullrequests">379 revues de code</a>
+              dans ros-tooling et ros2. Création du ROS&nbsp;2 Tooling Working Group.
+              <a href="#aws">Détails dans la partie AWS</a>.</span>
+          </Tr>
+          <span class="ref-links repos">
+            <a href="https://github.com/ros-tooling/action-ros-ci">action-ros-ci</a>
+            <a href="https://github.com/ros-tooling/setup-ros">setup-ros</a>
+            <a href="https://github.com/ros-tooling/launch_ros_sandbox">launch_ros_sandbox</a>
+            <a href="https://github.com/ros-tooling/cross_compile">cross_compile</a>
+            <a href="https://github.com/ros-tooling/action-ros-lint">action-ros-lint</a>
+            <a href="https://github.com/ros2/rosbag2">rosbag2</a>
+            <a href="https://github.com/ros2/rcutils">rcutils</a>
+          </span>
+        </li>
+        <li>
+          <cite>ROS</cite>
+          <Tr>
+            <span class="venue">2010–2014. URDF parser, console_bridge,
+              ViSP wrapper and package releases;
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aros&type=commits">61 commits</a>
+              in the ros organization and
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20repo%3Alagadic/vision_visp&type=commits">309 in vision_visp</a>, which I maintained.</span>
+            <span class="venue" slot="fr">2010–2014. Parseur URDF, console_bridge,
+              interface ROS de ViSP et publication de paquets&nbsp;;
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aros&type=commits">61 commits</a>
+              dans l'organisation ros et
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20repo%3Alagadic/vision_visp&type=commits">309 dans vision_visp</a>, dont j'étais le mainteneur.</span>
+          </Tr>
+          <span class="ref-links repos">
+            <a href="https://github.com/ros/urdfdom">urdfdom</a>
+            <a href="https://github.com/ros/console_bridge">console_bridge</a>
+            <a href="https://github.com/ros/rosdistro">rosdistro</a>
+            <a href="https://github.com/lagadic/vision_visp">vision_visp</a>
+          </span>
+        </li>
+        <li>
+          <cite>Debian</cite>
+          <Tr>
+            <span class="venue">2012–2014. Package maintainer in the
+              Debian Science team: packaged RobOptim, Choreonoid and the ROS
+              URDF libraries, and did the first Debian packaging of PCL. Listed
+              as a maintainer or uploader of 60 source packages, most of them
+              ROS&nbsp;1 core packages.</span>
+            <span class="venue" slot="fr">2012–2014. Mainteneur de paquets dans
+              l'équipe Debian Science&nbsp;: paquets de RobOptim, de Choreonoid et
+              des bibliothèques URDF de ROS, et premier paquet Debian de PCL.
+              Mainteneur ou uploader de 60 paquets source, pour la plupart des
+              paquets du cœur de ROS&nbsp;1.</span>
+          </Tr>
+          <span class="ref-links repos">
+            <a href="https://tracker.debian.org/pkg/roboptim-core">roboptim-core</a>
+            <a href="https://tracker.debian.org/pkg/choreonoid">choreonoid</a>
+            <a href="https://tracker.debian.org/pkg/urdfdom">urdfdom</a>
+            <a href="https://tracker.debian.org/pkg/console-bridge">console-bridge</a>
+            <a href="https://tracker.debian.org/pkg/pcl">pcl</a>
+            <a href="https://tracker.debian.org/pkg/ros-ros-comm">ros-ros-comm</a>
+          </span>
+        </li>
+        <li>
+          <cite>RobOptim</cite>
+          <Tr>
+            <span class="venue">2009–2016. Numerical optimization framework for
+              robotics; main developer,
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aroboptim&type=commits">about 1,900 commits</a>.</span>
+            <span class="venue" slot="fr">2009–2016. Framework d'optimisation
+              numérique pour la robotique&nbsp;; développeur principal,
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aroboptim&type=commits">environ 1&nbsp;900 commits</a>.</span>
+          </Tr>
+          <span class="ref-links repos">
+            <a href="https://github.com/roboptim/roboptim-core">roboptim-core</a>
+            <a href="https://github.com/roboptim/roboptim-trajectory">roboptim-trajectory</a>
+            <a href="https://github.com/roboptim/roboptim-retargeting">roboptim-retargeting</a>
+          </span>
+        </li>
+        <li>
+          <cite>{t(lang, 'Humanoid robot control', 'Contrôle de robots humanoïdes')} (Stack of Tasks, JRL, LAAS)</cite>
+          <Tr>
+            <span class="venue">2009–2014. Control, walking and build tooling
+              for the HRP-2 humanoid robot; about 2,200 commits across
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Astack-of-tasks&type=commits">stack-of-tasks</a>,
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Ajrl-umi3218&type=commits">jrl-umi3218</a> and
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Alaas&type=commits">laas</a>.</span>
+            <span class="venue" slot="fr">2009–2014. Contrôle, marche et outils
+              de compilation pour le robot humanoïde HRP-2&nbsp;; environ
+              2&nbsp;200 commits dans
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Astack-of-tasks&type=commits">stack-of-tasks</a>,
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Ajrl-umi3218&type=commits">jrl-umi3218</a> et
+              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Alaas&type=commits">laas</a>.</span>
+          </Tr>
+          <span class="ref-links repos">
+            <a href="https://github.com/stack-of-tasks/dynamic-graph">dynamic-graph</a>
+            <a href="https://github.com/stack-of-tasks/sot-core">sot-core</a>
+            <a href="https://github.com/stack-of-tasks/dynamic_graph_bridge">dynamic_graph_bridge</a>
+            <a href="https://github.com/jrl-umi3218/jrl-cmakemodules">jrl-cmakemodules</a>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="talks" aria-labelledby="talks-title">
+      <h2 id="talks-title">{t(lang, 'Talks', 'Conférences')}</h2>
+      <Tr>
+        <p>Slides and recordings are on the <a href="/talks/">talks page</a>.</p>
+        <p slot="fr">Les slides et les enregistrements sont sur la
+          <a href="/talks/" hreflang="en">page des conférences</a> (en anglais).</p>
+      </Tr>
+      <ul class="refs" lang={fr ? 'fr' : undefined}>
+        <li>
+          <cite lang="en">Is ROS&nbsp;2 ready for production? A look at ROS&nbsp;2 reliability, performance and security improvements</cite>
+          <span class="venue">Keynote, ROSCon France, 2019.</span>
+          <span class="ref-links">
+            <a href="/talks/">{t(lang, 'Recording', 'Enregistrement')}</a>
+            <a href="https://discourse.openrobotics.org/t/roscon-fr-2019-report/9603">{t(lang, 'Event report', 'Compte rendu')}</a>
+          </span>
+        </li>
+        <li>
+          <cite lang="en">Raising the Bar on Robotics Code Quality</cite>
+          <span class="venue">ROS Quality Assurance Working Group, 2019. {t(lang, 'Sanitizers, thread-safety annotations and fuzzing for ROS 2.',
+                                 'Sanitizers, annotations de thread safety et fuzzing pour ROS 2.')}</span>
+          <span class="ref-links">
+            <a href="https://www.slideshare.net/slideshow/raising-the-bar-on-robotics-code-quality/159910393">Slides</a>
+          </span>
+        </li>
+        <li>
+          <cite lang="en">Developing intelligent robots with AWS RoboMaker</cite>
+          <span class="venue">O'Reilly Open Source Software Conference (OSCON 2019). Portland, {t(lang, 'USA', 'États-Unis')}, 2019.</span>
+          <span class="ref-links">
+            <a href="https://conferences.oreilly.com/oscon/oscon-or-2019/public/schedule/detail/79392">{t(lang, 'Abstract', 'Résumé')}</a>
+            <a href="https://www.slideshare.net/slideshow/developing-intelligent-robots-with-aws-robomaker/156420168">Slides</a>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title">{t(lang, 'Publications and patents', 'Publications et brevets')}</h2>
+      <h3>{t(lang, 'Selected papers', 'Articles choisis')}</h3>
+      <ol class="featured" lang={fr ? 'en' : undefined}>
+        {featuredPapers.map((p) => (
+          <li>
+            <cite>{p.title}</cite>
+            <span class="authors">{p.authors}.</span>
+            <span class="venue">{p.venue} {p.year}</span>
+            <span class="ref-links">
+              {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
+            </span>
+          </li>
+        ))}
+      </ol>
+
+      <h3>{t(lang, 'All publications', 'Toutes les publications')}</h3>
+      <!-- References stay in their original language on both pages. -->
+      <ul class="refs" lang={fr ? 'en' : undefined}>
+        <li>
+          <cite>Developing Production-Grade Applications with ROS&nbsp;2</cite>
+          <span class="authors">A. A. Allaban, D. Bonnie, E. Knapp, P. Gokhale, T. Moulard.</span>
+          <span class="venue">In A. Koubaa (ed.), Robot Operating System (ROS): The Complete
+            Reference (Volume 6), Studies in Computational Intelligence, vol. 962.
+            Springer, 2021.</span>
+          <span class="ref-links">
+            <a href="https://doi.org/10.1007/978-3-030-75472-3_1">DOI</a>
+          </span>
+        </li>
+        <li>
+          <cite>ROS&nbsp;2 Robotic Systems Threat Model</cite>
+          <span class="authors">T. Moulard, J. Hortala, X. Perez, G. Olalde, B. Erice, O. Olalde, D. Mayoral.</span>
+          <span class="venue">ROS&nbsp;2 design article, 2019.</span>
+          <span class="ref-links">
+            <a href="https://design.ros2.org/articles/ros2_threat_model.html">Online</a>
+          </span>
+        </li>
+        <li>
+          <cite>Integration of Non-Inclusive Contacts in Posture Generation</cite>
+          <span class="authors">S. Brossette, A. Escande, J. Vaillant, F. Keith, T. Moulard, A. Kheddar.</span>
+          <span class="venue">IEEE/RSJ International Conference on Intelligent Robots and
+            Systems (IROS 2014), pages 933–938. Chicago, USA, 2014.</span>
+          <span class="ref-links">
+            <a href="https://doi.org/10.1109/IROS.2014.6942671">DOI</a>
+            <a href="https://hal.science/hal-01016319">HAL</a>
+          </span>
+        </li>
+        <li>
+          <cite>Real-time Smooth Task Transitions for Hierarchical Inverse Kinematics</cite>
+          <span class="authors">G. Jarquín, A. Escande, G. Arechavaleta, T. Moulard, E. Yoshida, V. Parra-Vega.</span>
+          <span class="venue">IEEE-RAS International Conference on Humanoid Robots (Humanoids 2013),
+            pages 528–533. Atlanta, USA, 2013.</span>
+          <span class="ref-links">
+            <a href="https://doi.org/10.1109/HUMANOIDS.2013.7030024">DOI</a>
+            <a href="https://staff.aist.go.jp/e.yoshida/papers/Jarquin_smoothSwaps_humanoids2013.pdf">PDF</a>
+          </span>
+        </li>
+        <li>
+          <cite>Optimization-based Motion Retargeting Integrating Spatial and Dynamic Constraints for Humanoid</cite>
+          <span class="authors">T. Moulard, E. Yoshida, S. Nakaoka.</span>
+          <span class="venue">International Symposium on Robotics (ISR 2013). Seoul, South Korea, 2013.</span>
+          <span class="ref-links">
+            <a href="https://doi.org/10.1109/ISR.2013.6695715">DOI</a>
+            <a href="https://staff.aist.go.jp/e.yoshida/papers/retargeting-isr2013.pdf">PDF</a>
+          </span>
+        </li>
+        <li>
+          <cite>A General Tactile Approach for Grasping Unknown Objects with a Humanoid Robot</cite>
+          <span class="authors">P. Mittendorfer, E. Yoshida, T. Moulard, G. Cheng.</span>
+          <span class="venue">IEEE/RSJ International Conference on Intelligent Robots and
+            Systems (IROS 2013), pages 4747–4752. Tokyo, Japan, 2013.</span>
+          <span class="ref-links">
+            <a href="https://doi.org/10.1109/IROS.2013.6697040">DOI</a>
+            <a href="https://staff.aist.go.jp/e.yoshida/papers/MittendorferIROS2013.pdf">PDF</a>
+          </span>
+        </li>
+        <li>
+          <cite>RobOptim: an Optimization Framework for Robotics</cite>
+          <span class="authors">T. Moulard, F. Lamiraux, K. Bouyarmane, E. Yoshida.</span>
+          <span class="venue">Robotics and Mechatronics Conference (Robomec 2013). Tsukuba, Japan, 2013.</span>
+          <span class="ref-links">
+            <a href="https://hal.science/hal-00802083">HAL</a>
+            <a href="https://hal.science/hal-00802083/document">PDF</a>
+          </span>
+        </li>
+        <li>
+          <cite lang="fr">Optimisation numérique pour la robotique et exécution de trajectoires référencées capteurs</cite>
+          {!fr && <span class="tag">fr</span>}
+          <span class="authors">T. Moulard.</span>
+          <span class="venue" lang={fr ? 'fr' : undefined}>{t(lang, 'PhD thesis, defended on 17 September 2012.',
+                                                              'Thèse de doctorat, soutenue le 17 septembre 2012.')}</span>
+          <span class="ref-links">
+            <a href="https://theses.hal.science/tel-00738999">TEL</a>
+            <a href="https://theses.hal.science/tel-00738999/document">PDF</a>
+          </span>
+        </li>
+        <li>
+          <cite>Trajectory Following for Legged Robots</cite>
+          <span class="authors">T. Moulard, F. Lamiraux, O. Stasse.</span>
+          <span class="venue">IEEE International Conference on Biomedical Robotics and
+            Biomechatronics (BioRob 2012). Rome, Italy, 2012.</span>
+          <span class="ref-links">
+            <a href="https://hal.science/hal-00601291">HAL</a>
+            <a href="https://hal.science/hal-00601291/document">PDF</a>
+          </span>
+        </li>
+        <li>
+          <cite>Coordinate Frames for Humanoid Robots</cite>
+          <span class="authors">T. Moulard.</span>
+          <span class="venue">ROS REP (Request Enhancement Proposal) 120.</span>
+          <span class="ref-links">
+            <a href="https://www.ros.org/reps/rep-0120.html">Online</a>
+          </span>
+        </li>
+        <li>
+          <cite>Real-time replanning using 3D environment for humanoid robot</cite>
+          <span class="authors">L. Baudouin, N. Perrin, T. Moulard, F. Lamiraux, O. Stasse, E. Yoshida.</span>
+          <span class="venue">IEEE International Conference on Humanoid Robots (Humanoids 2011),
+            pages 584–589. Bled, Slovenia, 2011.</span>
+          <span class="ref-links">
+            <a href="https://hal.science/hal-00601300">HAL</a>
+            <a href="https://hal.science/hal-00601300/document">PDF</a>
+          </span>
+        </li>
+      </ul>
+      <Tr>
+        <p>
+          Full list of publications on
+          <a href="https://scholar.google.com/citations?user=HDaEXIMAAAAJ">Google Scholar</a>,
+          or download the <a href="/files/moulard.bib">BibTeX file</a>.
+        </p>
+        <p slot="fr">
+          Liste complète des publications sur
+          <a href="https://scholar.google.com/citations?user=HDaEXIMAAAAJ">Google Scholar</a>,
+          ou téléchargez le <a href="/files/moulard.bib">fichier BibTeX</a>.
+        </p>
+      </Tr>
+
+      <h3>{t(lang, 'Patents', 'Brevets')}</h3>
+      <ul class="refs" lang={fr ? 'en' : undefined}>
+        <li>
+          <cite>Heterogenous robot fleet manager</cite>
+          <span class="authors">G. D. Ghare, E. D. Anderson, B. Zhu, A. Cantwell, T. A. Moulard,
+            I. Horvath, C. Banthiya, D. Prody.</span>
+          <span class="venue">US Patent 12,124,240 B1, Amazon Technologies, Inc., 2024.</span>
+          <span class="ref-links"><a href="https://patents.google.com/patent/US12124240B1">Google Patents</a></span>
+        </li>
+      </ul>
+    </section>
+
+</Base>

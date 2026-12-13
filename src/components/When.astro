@@ -1,0 +1,13 @@
+---
+// Date range of a role, in the page language: "Jan 2026 – present".
+// Dates are 'YYYY-MM'; leave `end` out for a current role.
+import { langOf, month, present } from '../i18n';
+
+interface Props {
+  start: string;
+  end?: string;
+}
+const { start, end } = Astro.props;
+const lang = langOf(Astro.url);
+---
+<p class="when"><time datetime={start}>{month(lang, start)}</time> – {end ? <time datetime={end}>{month(lang, end)}</time> : present(lang)}</p>
