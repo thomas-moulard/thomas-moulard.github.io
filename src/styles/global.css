@@ -311,9 +311,11 @@ main > section:first-child h2 { margin-top: 2rem; }
   padding: 0;
   margin: 0 0 0.5rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  grid-template-columns: 1fr;
   gap: 1rem;
 }
+@media (min-width: 700px) { .featured { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1600px) { .featured { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .featured > li {
   display: flex;
   flex-direction: column;

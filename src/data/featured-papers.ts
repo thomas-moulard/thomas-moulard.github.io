@@ -1,5 +1,5 @@
 // Selected papers, shown above the full publication list on the home page.
-// Picked as the three most cited on Google Scholar (December 2026):
+// The three most cited on Google Scholar (December 2026), plus RobOptim:
 // https://scholar.google.com/citations?user=HDaEXIMAAAAJ
 
 export interface FeaturedPaper {
@@ -39,6 +39,17 @@ export const featuredPapers: FeaturedPaper[] = [
     links: [
       { label: 'DOI', href: 'https://doi.org/10.1109/IROS.2013.6697040' },
       { label: 'PDF', href: 'https://staff.aist.go.jp/e.yoshida/papers/MittendorferIROS2013.pdf' },
+    ],
+  },
+  {
+    title: 'RobOptim: an optimization framework for robotics',
+    authors: 'T. Moulard, F. Lamiraux, K. Bouyarmane, E. Yoshida',
+    venue: 'Robomec',
+    year: 2013,
+    links: [
+      { label: 'HAL', href: 'https://hal.science/hal-00802083' },
+      { label: 'PDF', href: 'https://hal.science/hal-00802083/document' },
+      { label: 'Code', href: 'https://github.com/roboptim' },
     ],
   },
 ];
