@@ -18,7 +18,7 @@ export interface Talk {
 export const talks: Talk[] = [
   {
     title: 'Raising the Bar on Robotics Code Quality',
-    event: 'Talk',
+    event: 'ROS Quality Assurance Working Group',
     date: '2019-08-01',
     when: 'August 2019',
     summary:
@@ -28,6 +28,9 @@ export const talks: Talk[] = [
       key: 'CQ59YitDW4RDHy',
       thumbnail: 'https://cdn.slidesharecdn.com/ss_thumbnails/ros2qa2019-08-01-190801190537-thumbnail.jpg?width=640&height=640&fit=bounds',
     },
+    links: [
+      { label: 'Meeting notes', href: 'https://discourse.openrobotics.org/t/august-2019-meeting-notes-and-thomas-moulard-talks-slides-link/10167' },
+    ],
   },
   {
     title: 'Developing intelligent robots with AWS RoboMaker',
