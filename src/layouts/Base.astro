@@ -130,9 +130,7 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
       <div>
         <h1>{name}</h1>
         {lang === 'ja' && <p class="name-latin" lang="en">{NAME.en}</p>}
-        <p class="tagline">{t(lang, 'Engineering leader. Simulation, autonomous vehicles and robotics.',
-                                  "Responsable d'ingénierie. Simulation, véhicules autonomes et robotique.",
-                                  'エンジニアリングリーダー。シミュレーション、自動運転、ロボティクス。')}</p>
+        <p class="tagline">{role}</p>
         <p class="location">{t(lang, 'San Francisco Bay Area', 'Baie de San Francisco', 'サンフランシスコ・ベイエリア')}</p>
         <ul class="links" aria-label={t(lang, 'Profiles', 'Profils', 'プロフィール')}>
           <li><a href="https://www.linkedin.com/in/moulard">LinkedIn</a></li>

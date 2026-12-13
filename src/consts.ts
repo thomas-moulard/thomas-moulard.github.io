@@ -1,11 +1,11 @@
 export const SITE_TITLE = 'Thomas Moulard';
 export const SITE_DESCRIPTION =
-  'Thomas Moulard leads engineering teams that build simulation and testing tools for autonomous vehicles, currently at General Motors.';
+  "Thomas Moulard is Senior Manager, AI/ML Engineering at General Motors. He runs ScenarioKit, the scenario creation platform for GM's ADAS and autonomy organization.";
 export const SITE_DESCRIPTION_FR =
-  "Thomas Moulard dirige des équipes d'ingénierie qui développent des outils de simulation et de test pour les véhicules autonomes, aujourd'hui chez General Motors.";
+  "Thomas Moulard est Senior Manager, AI/ML Engineering chez General Motors. Il dirige ScenarioKit, la plateforme de création de scénarios de l'organisation ADAS et conduite autonome de GM.";
 export const SITE_DESCRIPTION_JA =
-  'ムラー　トマは、自動運転車向けのシミュレーション・テストツールを開発するエンジニアリングチームを率いています。現在は General Motors に所属しています。';
-/** Role shown after the name in the home page title and in link previews. */
+  'ムラー　トマは General Motors の Senior Manager, AI/ML Engineering です。GM の ADAS・自動運転部門のシナリオ作成プラットフォーム ScenarioKit を統括しています。';
+/** Role shown under the name on the home page, in its title and in link previews. */
 export const SITE_ROLE = 'Senior Manager, AI/ML Engineering at General Motors';
 export const SITE_ROLE_FR = 'Senior Manager, AI/ML Engineering chez General Motors';
 export const SITE_ROLE_JA = 'General Motors Senior Manager, AI/ML Engineering';
