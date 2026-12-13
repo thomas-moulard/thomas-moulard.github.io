@@ -8,6 +8,8 @@ export interface Talk {
   /** Date as shown to readers. */
   when: string;
   summary: string;
+  /** Set when the talk was not given in English. */
+  language?: string;
   /** Vimeo recording: video id and privacy hash (the h= value of the player URL). */
   vimeo?: { id: string; hash?: string };
   /** SlideShare deck: page URL, embed key and thumbnail. */
@@ -55,6 +57,7 @@ export const talks: Talk[] = [
     when: 'June 2019',
     summary:
       'Where ROS 2 stood in 2019 on reliability, performance and security, based on the work of the AWS RoboMaker team, and what was planned next.',
+    language: 'French',
     vimeo: { id: '344262395', hash: 'dea8b10f6b' },
     links: [
       { label: 'Event report', href: 'https://discourse.openrobotics.org/t/roscon-fr-2019-report/9603' },

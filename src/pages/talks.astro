@@ -14,13 +14,13 @@ import { talks } from '../data/talks';
         <li>
           <article>
             <h2>{t.title}</h2>
-            <p class="venue">{t.event}. <time datetime={t.date}>{t.when}</time>.</p>
+            <p class="venue">{t.event}. <time datetime={t.date}>{t.when}</time>.{t.language && ` In ${t.language}.`}</p>
             <p>{t.summary}</p>
             {(t.vimeo || t.slides) && (
               <div class="talk-media">
                 {t.vimeo && (
                   <Video provider="vimeo" id={t.vimeo.id} hash={t.vimeo.hash}
-                         title={t.title} caption="Recording (Vimeo)." />
+                         title={t.title} caption={`Recording${t.language ? `, in ${t.language}` : ''} (Vimeo).`} />
                 )}
                 {t.slides && (
                   <Slides url={t.slides.url} embedKey={t.slides.key} thumbnail={t.slides.thumbnail}
