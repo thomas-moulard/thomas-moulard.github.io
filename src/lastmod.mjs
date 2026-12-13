@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 export const PAGE_SOURCES = {
   home: ['src/components/Home.astro', 'src/data/timeline.ts', 'src/data/featured-papers.ts'],
   talks: ['src/pages/talks.astro', 'src/data/talks.ts'],
+  earlier: ['src/components/EarlierWork.astro'],
 };
 
 const cache = new Map();
@@ -35,6 +36,7 @@ export function lastModified(files) {
 /** Last-modified date of the page at this path ('/', '/fr/', '/talks/'...). */
 export function pageLastModified(pathname) {
   if (pathname === '/' || pathname === '/fr/' || pathname === '/ja/') return lastModified(PAGE_SOURCES.home);
+  if (/^\/((fr|ja)\/)?earlier-work\/$/.test(pathname)) return lastModified(PAGE_SOURCES.earlier);
   if (pathname === '/talks/') return lastModified(PAGE_SOURCES.talks);
   return undefined;
 }

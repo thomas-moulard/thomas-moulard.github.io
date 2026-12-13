@@ -1,14 +1,18 @@
 // The home page exists in English (/), French (/fr/) and Japanese (/ja/).
 // All three are built from the same component (src/components/Home.astro),
 // with each English text next to its translations, so a change to one is
-// hard to miss in the others. Everything else on the site (talks, blog, 404)
-// is English only.
+// hard to miss in the others. The "Earlier work" page works the same way
+// (src/components/EarlierWork.astro). Everything else on the site (talks,
+// blog, 404) is English only.
 
 export type Lang = 'en' | 'fr' | 'ja';
 export const LANGS: Lang[] = ['en', 'fr', 'ja'];
 
 /** Home page URL for each language. */
 export const HOME: Record<Lang, string> = { en: '/', fr: '/fr/', ja: '/ja/' };
+
+/** The "Earlier work" page URL for each language. */
+export const EARLIER: Record<Lang, string> = { en: '/earlier-work/', fr: '/fr/earlier-work/', ja: '/ja/earlier-work/' };
 
 /** Each language's name, written in that language (for the language links). */
 export const LANG_NAME: Record<Lang, string> = { en: 'English', fr: 'Français', ja: '日本語' };

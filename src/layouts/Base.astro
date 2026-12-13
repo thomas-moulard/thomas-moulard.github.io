@@ -11,7 +11,7 @@ import {
   GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION, GA_MEASUREMENT_ID,
 } from '../consts';
 import { getPosts } from '../posts';
-import { HOME, LANGS, LANG_NAME, NAME, OG_LOCALE, langOf, t } from '../i18n';
+import { HOME, LANGS, LANG_NAME, NAME, OG_LOCALE, langOf, t, type Lang } from '../i18n';
 
 interface Props {
   title?: string;
@@ -19,6 +19,8 @@ interface Props {
   ogType?: 'website' | 'profile' | 'article';
   publishedTime?: Date;
   noindex?: boolean;
+  /** The page also exists in French and Japanese at /fr/... and /ja/... */
+  translated?: boolean;
 }
 
 const {
@@ -27,10 +29,16 @@ const {
   ogType = 'website',
   publishedTime,
   noindex = false,
+  translated = false,
 } = Astro.props;
 
 const lang = langOf(Astro.url);
 const isHome = LANGS.some((l) => Astro.url.pathname === HOME[l]);
+// Pages that exist in every language (the home page and `translated` ones):
+// the same path under each language's home.
+const multilingual = isHome || translated;
+const subPath = Astro.url.pathname.replace(/^\/(fr|ja)(?=\/)/, '');
+const inLang = (l: Lang) => HOME[l].replace(/\/$/, '') + subPath;
 const role = t(lang, SITE_ROLE, SITE_ROLE_FR, SITE_ROLE_JA);
 const name = NAME[lang];
 const homeTitle = `${name} · ${role}`;
@@ -57,10 +65,10 @@ const desc = description ?? t(lang, SITE_DESCRIPTION, SITE_DESCRIPTION_FR, SITE_
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="sitemap" href="/sitemap-index.xml">
-  {isHome && (
+  {multilingual && (
     <>
-      {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(HOME[l], Astro.site)}>)}
-      <link rel="alternate" hreflang="x-default" href={new URL(HOME.en, Astro.site)}>
+      {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(inLang(l), Astro.site)}>)}
+      <link rel="alternate" hreflang="x-default" href={new URL(inLang('en'), Astro.site)}>
     </>
   )}
   {hasBlog && <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} blog`} href="/rss.xml">}
@@ -69,7 +77,7 @@ const desc = description ?? t(lang, SITE_DESCRIPTION, SITE_DESCRIPTION_FR, SITE_
   <meta property="og:url" content={canonical}>
   <meta property="og:site_name" content={name}>
   <meta property="og:locale" content={OG_LOCALE[lang]}>
-  {isHome && LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]}>)}
+  {multilingual && LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]}>)}
   <meta property="og:title" content={title ?? homeTitle}>
   <meta property="og:description" content={desc}>
   <meta property="og:image" content={ogImage}>
@@ -139,13 +147,13 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
     </div>
   ) : (
     <header class="site-header compact">
-      <a class="home" href="/">
+      <a class="home" href={HOME[lang]}>
         <img class="avatar" src="/avatar-80.webp" width="40" height="40" alt="">
-        <span>Thomas Moulard</span>
+        <span>{name}</span>
       </a>
-      <nav aria-label="Site">
+      <nav aria-label={t(lang, 'Site', 'Site', 'サイト')}>
         <ul class="links">
-          <li><a href="/">About</a></li>
+          <li><a href={HOME[lang]}>{t(lang, 'About', 'À propos', '概要')}</a></li>
           {hasBlog && <li><a href="/blog/">Blog</a></li>}
         </ul>
       </nav>
@@ -153,6 +161,21 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
   )}
 
   <main id="main">
+    {translated && (
+      <nav class="lang-switch" aria-label={t(lang, 'Language', 'Langue', '言語')}>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5" />
+          <path d="M1.5 8h13M8 1.5c-2.2 2.4-2.2 10.6 0 13M8 1.5c2.2 2.4 2.2 10.6 0 13" />
+        </svg>
+        <ul>
+          {LANGS.map((l) => (
+            <li>
+              <a href={inLang(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>{LANG_NAME[l]}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
     <slot />
   </main>
 

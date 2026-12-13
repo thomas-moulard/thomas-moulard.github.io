@@ -12,15 +12,15 @@ import CareerTimeline from './CareerTimeline.astro';
 import Tr from './Tr.astro';
 import When from './When.astro';
 import { featuredPapers } from '../data/featured-papers';
-import { NAME, langOf, t } from '../i18n';
+import { EARLIER, NAME, langOf, t } from '../i18n';
 import { PAGE_SOURCES, lastModified } from '../lastmod.mjs';
 
 const lang = langOf(Astro.url);
 const en = lang === 'en';
-/** End of a sentence and list separator in the page language. */
-const stop = t(lang, '.', '.', '。');
+/** List separator in the page language. */
 const sep = t(lang, ', ', ', ', '、');
-const withLabel = t(lang, 'With:', 'Avec :', '共同研究者：');
+/** The "Earlier work" page in the page language (src/components/EarlierWork.astro). */
+const earlier = EARLIER[lang];
 // Structured data for search engines: a profile page about a person
 // (https://developers.google.com/search/docs/appearance/structured-data/profile-page).
 const profile = {
@@ -233,86 +233,22 @@ const bayArea = t(lang, 'San Francisco Bay Area', 'Baie de San Francisco', 'サ�
                 to orchestrate fleets of industrial robots, through its launch
                 at re:Invent. Before that, I led AWS contributions to
                 ROS&nbsp;2 and started the ROS&nbsp;2 Tooling Working Group.
-                My ROS&nbsp;2 work
-                (<a href="https://github.com/pulls?q=author%3Athomas-moulard+org%3Aros-tooling+is%3Amerged">pull requests</a>):</p>
+                This work covered testing, security and continuous
+                integration for ROS&nbsp;2
+                (<a href={`${earlier}#ros2`}>details</a>).</p>
               <p slot="fr">Responsable technique de l'API d'AWS IoT RoboRunner,
                 un service d'orchestration de flottes de robots industriels,
                 jusqu'à son lancement à re:Invent. Avant cela, j'ai dirigé les
                 contributions d'AWS à ROS&nbsp;2 et créé le ROS&nbsp;2 Tooling
-                Working Group. Mon travail sur ROS&nbsp;2
-                (<a href="https://github.com/pulls?q=author%3Athomas-moulard+org%3Aros-tooling+is%3Amerged">pull requests</a>)&nbsp;:</p>
+                Working Group. Ce travail portait sur les tests, la sécurité
+                et l'intégration continue de ROS&nbsp;2
+                (<a href={`${earlier}#ros2`}>détails</a>).</p>
               <p slot="ja">産業用ロボットのフリートを管理するサービス AWS IoT RoboRunner
                 の API のテクニカルリードとして、re:Invent でのローンチまでを担当しました。それ以前は
                 AWS の ROS&nbsp;2 への貢献を主導し、ROS&nbsp;2 Tooling Working Group
-                を立ち上げました。ROS&nbsp;2 での主な仕事（<a href="https://github.com/pulls?q=author%3Athomas-moulard+org%3Aros-tooling+is%3Amerged">pull
-                request 一覧</a>）：</p>
+                を立ち上げました。ROS&nbsp;2
+                のテスト、セキュリティ、継続的インテグレーションに取り組みました（<a href={`${earlier}#ros2`}>詳細</a>）。</p>
             </Tr>
-            <ul class="contrib">
-              <li><Tr><strong>Sanitizer testing for ROS&nbsp;2 core:</strong> added
-                ASan/TSan nightly CI and fixed the leaks it found<Fragment slot="fr"><strong>Tests
-                avec sanitizers pour le cœur de ROS&nbsp;2&nbsp;:</strong> CI nocturne
-                ASan/TSan et correction des fuites mémoire détectées</Fragment><Fragment slot="ja"><strong>ROS&nbsp;2
-                コアのサニタイザーテスト：</strong>ASan/TSan のナイトリー CI
-                を追加し、検出されたメモリリークを修正</Fragment></Tr>
-                (<a href="https://github.com/ros2/ci/pull/279">ci#279</a>,
-                <a href="https://github.com/ros2/rcutils/pull/147">rcutils#147</a>,
-                <a href="https://github.com/ros2/rclpy/pull/326">rclpy#326</a>){en || lang === 'fr' ? '.' : ''}</li>
-              <li><Tr><strong>Security:</strong> wrote the ROS&nbsp;2 threat model and
-                a security test framework for ROS&nbsp;2 nodes<Fragment slot="fr"><strong>Sécurité&nbsp;:</strong>
-                rédaction du modèle de menaces de ROS&nbsp;2 et d'un framework de
-                tests de sécurité pour les nœuds ROS&nbsp;2</Fragment><Fragment slot="ja"><strong>セキュリティ：</strong>ROS&nbsp;2
-                の脅威モデルと、ROS&nbsp;2 ノード向けのセキュリティテストフレームワークを作成</Fragment></Tr>
-                (<a href="https://github.com/ros2/design/pull/218">design#218</a>,
-                <a href="https://github.com/aws-robotics/ROS2-SecTest/pull/6">ROS2-SecTest#6</a>){stop}
-                <Tr>I was also an AWS Security Guardian.<Fragment slot="fr">J'étais aussi
-                AWS Security Guardian.</Fragment><Fragment slot="ja">AWS Security Guardian
-                も務めました。</Fragment></Tr></li>
-              <li><Tr><strong>GitHub CI for ROS packages:</strong> extended setup-ros
-                and action-ros-ci to macOS, Windows and every supported ROS
-                distribution<Fragment slot="fr"><strong>CI GitHub pour les paquets
-                ROS&nbsp;:</strong> extension de setup-ros et action-ros-ci à macOS,
-                Windows et toutes les distributions ROS prises en charge</Fragment><Fragment slot="ja"><strong>ROS
-                パッケージ向け GitHub CI：</strong>setup-ros と action-ros-ci を macOS、Windows、サポート対象のすべての
-                ROS ディストリビューションに対応</Fragment></Tr>
-                (<a href="https://github.com/ros-tooling/setup-ros/pull/15">setup-ros#15</a>,
-                <a href="https://github.com/ros-tooling/setup-ros/pull/38">setup-ros#38</a>,
-                <a href="https://github.com/ros-tooling/action-ros-ci/pull/37">action-ros-ci#37</a>){en || lang === 'fr' ? '.' : ''}</li>
-              <li><Tr><strong>Coverage and linting:</strong> added C++ code coverage
-                and per-package linting to that CI, and set up CI for rosbag2<Fragment slot="fr"><strong>Couverture
-                de code et linting&nbsp;:</strong> ajout de la couverture de code C++
-                et du linting par paquet à cette CI, et mise en place de la CI de
-                rosbag2</Fragment><Fragment slot="ja"><strong>カバレッジと
-                lint：</strong>この CI に C++ のコードカバレッジとパッケージ単位の lint
-                を追加し、rosbag2 の CI を構築</Fragment></Tr>
-                (<a href="https://github.com/ros-tooling/action-ros-ci/pull/29">action-ros-ci#29</a>,
-                <a href="https://github.com/ros-tooling/action-ros-lint/pull/14">action-ros-lint#14</a>,
-                <a href="https://github.com/ros2/rosbag2/pull/228">rosbag2#228</a>){en || lang === 'fr' ? '.' : ''}</li>
-              <li><Tr><strong>CI images and metrics:</strong> published ROS CI Docker
-                images and added CI success metrics for the working group
-                repositories<Fragment slot="fr"><strong>Images et métriques de
-                CI&nbsp;:</strong> publication d'images Docker de CI pour ROS et ajout
-                de métriques de réussite de la CI pour les dépôts du groupe de
-                travail</Fragment><Fragment slot="ja"><strong>CI
-                イメージとメトリクス：</strong>ROS の CI 用 Docker
-                イメージを公開し、ワーキンググループのリポジトリに CI 成功率のメトリクスを追加</Fragment></Tr>
-                (<a href="https://github.com/ros-tooling/setup-ros-docker/pull/1">setup-ros-docker#1</a>,
-                <a href="https://github.com/ros-tooling/action-cloudwatch-metrics/pull/60">action-cloudwatch-metrics#60</a>){en || lang === 'fr' ? '.' : ''}</li>
-              <li><Tr><strong>ARM cross-compilation:</strong> added CI and automatic
-                PyPI releases to the cross_compile tool<Fragment slot="fr"><strong>Compilation
-                croisée ARM&nbsp;:</strong> ajout de la CI et de la publication
-                automatique sur PyPI à l'outil cross_compile</Fragment><Fragment slot="ja"><strong>ARM
-                クロスコンパイル：</strong>cross_compile ツールに CI と PyPI
-                への自動リリースを追加</Fragment></Tr>
-                (<a href="https://github.com/ros-tooling/cross_compile/pull/26">cross_compile#26</a>,
-                <a href="https://github.com/ros-tooling/cross_compile/pull/61">cross_compile#61</a>){en || lang === 'fr' ? '.' : ''}</li>
-              <li><Tr><strong>Windows packaging:</strong> added Windows dependency
-                packages for ROS&nbsp;2<Fragment slot="fr"><strong>Paquets
-                Windows&nbsp;:</strong> ajout de paquets Windows pour les dépendances
-                de ROS&nbsp;2</Fragment><Fragment slot="ja"><strong>Windows
-                パッケージ：</strong>ROS&nbsp;2 の依存ライブラリの Windows
-                パッケージを追加</Fragment></Tr>
-                (<a href="https://github.com/ros2/choco-packages/pull/9">choco-packages#9</a>){en || lang === 'fr' ? '.' : ''}</li>
-            </ul>
           </div>
         </li>
 
@@ -397,7 +333,6 @@ const bayArea = t(lang, 'San Francisco Bay Area', 'Baie de San Francisco', 'サ�
               <p slot="ja"><em>ソフトウェア：</em>ロボティクス向け数値最適化フレームワーク
                 <a href="https://github.com/roboptim">RobOptim</a>。</p>
             </Tr>
-            <p><em>{withLabel}</em> Eiichi Yoshida, Abderrahmane Kheddar.</p>
           </div>
         </li>
 
@@ -422,146 +357,26 @@ const bayArea = t(lang, 'San Francisco Bay Area', 'Baie de San Francisco', 'サ�
                 Florent Lamiraux 博士です。ヒューマノイドロボットの軌道実行、数値最適化、ソフトウェアアーキテクチャを研究し、その後、日本の産業技術総合研究所で博士研究員としてこの研究を続けました。</p>
             </Tr>
             <Tr>
-              <p><em>Themes:</em> trajectory execution on the HRP-2 humanoid robot,
-                robotics architecture, computer vision.</p>
-              <p slot="fr"><em>Thèmes&nbsp;:</em> exécution de trajectoires sur le
-                robot humanoïde HRP-2, architecture robotique, vision par
-                ordinateur.</p>
-              <p slot="ja"><em>テーマ：</em>ヒューマノイドロボット HRP-2
-                の軌道実行、ロボットアーキテクチャ、コンピュータビジョン。</p>
+              <p>Themes, software, collaborators and videos are on the
+                <a href={`${earlier}#research`}>earlier work page</a>.</p>
+              <p slot="fr">Thèmes, logiciels, collaborateurs et vidéos sont sur
+                la page <a href={`${earlier}#research`}>Travaux antérieurs</a>.</p>
+              <p slot="ja">研究テーマ、ソフトウェア、共同研究者、動画は<a href={`${earlier}#research`}>「これまでの仕事」のページ</a>にあります。</p>
             </Tr>
-            <p><Tr><em>Software:</em> ROS contributor and evangelist (ROS@LAAS,
-              ROS REP 120): work on the URDF parser<Fragment slot="fr"><em>Logiciel&nbsp;:</em>
-              contributeur et promoteur de ROS (ROS@LAAS, ROS REP 120)&nbsp;:
-              travail sur le parseur URDF</Fragment><Fragment slot="ja"><em>ソフトウェア：</em>ROS
-              のコントリビューター兼エバンジェリスト（ROS@LAAS、ROS REP 120）。URDF
-              パーサー</Fragment></Tr>
-              (<a href="https://github.com/ros/urdfdom/commits?author=thomas-moulard">urdfdom</a>)
-              {t(lang, 'and', 'et', 'と')} console_bridge
-              (<a href="https://github.com/ros/console_bridge/pull/9">console_bridge#9</a>){lang === 'ja' ? '' : ','}
-              <Tr>and maintainer of vision_visp, the ViSP ROS wrapper<Fragment slot="fr">et
-              mainteneur de vision_visp, l'interface ROS de ViSP</Fragment><Fragment slot="ja">の開発に携わり、ViSP
-              の ROS ラッパー vision_visp のメンテナーを務めました</Fragment></Tr>
-              (<a href="https://github.com/ros/rosdistro/pull/3442">rosdistro#3442</a>){stop}</p>
-            <p><em>{withLabel}</em> Florent Lamiraux, Olivier Stasse, Nicolas Mansard,
-              Éric Marchand, Claire Dune, Nicolas Perrin, Duong Dang,
-              Antonio El-Khoury, Léo Baudouin.</p>
-            <Tr>
-              <p><em>Media:</em> the French documentary
-                <a href="https://www.dailymotion.com/video/xsrjhg" lang="fr">Vivre avec les robots</a>
-                <span class="tag">fr</span> (<a href="https://www.imdb.com/title/tt2656204/">IMDb</a>),
-                on robotics research and innovation; and a practical lesson on the
-                anatomy of a humanoid robot, with demonstrations on HRP-2, for
-                Jean-Paul Laumond's lectures at the Collège de France (2011–2012).</p>
-              <p slot="fr"><em>Médias&nbsp;:</em> le documentaire
-                <a href="https://www.dailymotion.com/video/xsrjhg"><cite>Vivre avec les robots</cite></a>
-                (<a href="https://www.imdb.com/title/tt2656204/">IMDb</a>),
-                sur la recherche et l'innovation en robotique, et une séance
-                pratique sur l'anatomie d'un robot humanoïde, avec des
-                démonstrations sur HRP-2, pour le cours de Jean-Paul Laumond au
-                Collège de France (2011–2012).</p>
-              <p slot="ja"><em>メディア：</em>ロボティクスの研究とイノベーションを取り上げたフランスのドキュメンタリー『<a href="https://www.dailymotion.com/video/xsrjhg" lang="fr">Vivre avec les robots</a>』<span class="tag">fr</span>（<a href="https://www.imdb.com/title/tt2656204/">IMDb</a>）。また、コレージュ・ド・フランスでの
-                Jean-Paul Laumond の講義（2011–2012年）で、HRP-2
-                の実演を交えてヒューマノイドロボットの仕組みを解説する実習を担当しました。</p>
-            </Tr>
-            <div class="role-media">
-              <Video id="cUZ0nNiPs70"
-                       title={t(lang, 'HRP-2 humanoid robot walking across a floor cluttered with toys',
-                                'Le robot humanoïde HRP-2 traversant un sol encombré de jouets',
-                                'おもちゃが散らかった床を歩くヒューマノイドロボット HRP-2')}
-                       caption={t(lang, 'HRP-2 navigating a floor cluttered with toys.',
-                                  'HRP-2 se déplaçant sur un sol encombré de jouets.',
-                                  'おもちゃが散らかった床を移動する HRP-2。')} />
-              <Video id="GE_3JXfeS5o"
-                       title={t(lang, 'HRP-2 humanoid robot replanning its steps to cross 3D obstacles',
-                                'Le robot humanoïde HRP-2 replanifiant ses pas pour franchir des obstacles 3D',
-                                '3次元の障害物を越えるために歩行を再計画するヒューマノイドロボット HRP-2')}
-                       caption={t(lang, 'HRP-2 dynamically replanning to traverse 3D obstacles.',
-                                  'HRP-2 replanifiant ses pas en temps réel pour franchir des obstacles 3D.',
-                                  '3次元の障害物を越えるために歩行をリアルタイムで再計画する HRP-2。')} />
-            </div>
           </div>
         </li>
 
       </ol>
 
-      <h3>{t(lang, 'Earlier', 'Auparavant', 'それ以前')}</h3>
       <Tr>
-        <ul class="earlier">
-          <li>2009: Research assistant, <abbr title="National Institute of Advanced Industrial Science and Technology">AIST</abbr>
-            JRL, Tsukuba, Japan (numerical optimization, path planning).</li>
-          <li>2008–2009: Master's student, <abbr title="Master Parisien de Recherche en Informatique">MPRI</abbr>,
-            Université Paris Diderot.</li>
-          <li>2008: Visiting research assistant with Laurent Itti,
-            <a href="https://ilab.usc.edu/">iLab</a>, University of Southern California.</li>
-          <li>2006–2008: Part-time R&amp;D engineer, GOSTAI (now part of Aldebaran
-            Robotics), Paris (programming language design, robotics architecture).
-            About 90 commits to the <a href="https://github.com/urbiforge/urbi">Urbi</a>
-            kernel and <a href="https://github.com/urbiforge/libport">libport</a>:
-            liburbi SWIG bindings, run-time errors, introspection and built-in
-            primitives in the interpreter, and build checks for Webots, OpenHRP and OpenSSL.</li>
-          <li>2002–2008: Master in Computer Science,
-            <a href="https://www.epita.fr/">EPITA</a>, Paris, and student researcher at
-            <a href="https://www.lrde.epita.fr/"><abbr title="Laboratoire de Recherche et Développement de l'EPITA">LRDE</abbr></a>
-            (generic programming in C++, contributor to the
-            <a href="https://www.lrde.epita.fr/dload/olena/stats/unstable/scribo/authors.html">Olena</a>
-            image processing library). Seminar talk:
-            <a href="https://www.lrde.epita.fr/dload/bulletin/l-air-de-rien-12-booklet.pdf">An introduction to SCOOP, an object-oriented C++ paradigm</a>
-            (January 2008, in French).
-            <a href="https://www.lrde.epita.fr/dload/bulletin/l-air-de-rien-25-booklet.pdf">Alumni profile</a>
-            (2012, in French).</li>
-          <li>2001–2007: President of the Games Creators Network, a French
-            non-profit for amateur game developers.</li>
-        </ul>
-        <ul class="earlier" slot="fr">
-          <li>2009&nbsp;: assistant de recherche, <abbr title="National Institute of Advanced Industrial Science and Technology">AIST</abbr>
-            JRL, Tsukuba, Japon (optimisation numérique, planification de trajectoires).</li>
-          <li>2008–2009&nbsp;: master <abbr title="Master Parisien de Recherche en Informatique">MPRI</abbr>,
-            Université Paris Diderot.</li>
-          <li>2008&nbsp;: assistant de recherche invité dans l'équipe de Laurent Itti,
-            <a href="https://ilab.usc.edu/">iLab</a>, University of Southern California.</li>
-          <li>2006–2008&nbsp;: ingénieur R&amp;D à temps partiel, GOSTAI (aujourd'hui
-            intégrée à Aldebaran Robotics), Paris (conception de langages de
-            programmation, architecture robotique). Environ 90 commits dans le
-            noyau d'<a href="https://github.com/urbiforge/urbi">Urbi</a> et dans
-            <a href="https://github.com/urbiforge/libport">libport</a>&nbsp;:
-            interface SWIG de liburbi, erreurs à l'exécution, introspection et
-            primitives de l'interpréteur, détection de Webots, OpenHRP et OpenSSL
-            à la compilation.</li>
-          <li>2002–2008&nbsp;: diplôme d'ingénieur en informatique,
-            <a href="https://www.epita.fr/">EPITA</a>, Paris, et étudiant chercheur au
-            <a href="https://www.lrde.epita.fr/"><abbr title="Laboratoire de Recherche et Développement de l'EPITA">LRDE</abbr></a>
-            (programmation générique en C++, contributeur de la bibliothèque de
-            traitement d'images
-            <a href="https://www.lrde.epita.fr/dload/olena/stats/unstable/scribo/authors.html">Olena</a>).
-            Séminaire&nbsp;:
-            <a href="https://www.lrde.epita.fr/dload/bulletin/l-air-de-rien-12-booklet.pdf">Une introduction à SCOOP, un paradigme C++ orienté objet</a>
-            (janvier 2008).
-            <a href="https://www.lrde.epita.fr/dload/bulletin/l-air-de-rien-25-booklet.pdf">Portrait d'ancien élève</a>
-            (2012).</li>
-          <li>2001–2007&nbsp;: président du Games Creators Network, une
-            association française de développeurs de jeux vidéo amateurs.</li>
-        </ul>
-        <ul class="earlier" slot="ja">
-          <li>2009年：産業技術総合研究所 JRL（つくば）研究アシスタント。数値最適化、経路計画。</li>
-          <li>2008–2009年：パリ・ディドロ大学 <abbr title="Master Parisien de Recherche en Informatique">MPRI</abbr> 修士課程。</li>
-          <li>2008年：南カリフォルニア大学 <a href="https://ilab.usc.edu/">iLab</a>（Laurent Itti
-            研究室）客員研究アシスタント。</li>
-          <li>2006–2008年：GOSTAI（現在は Aldebaran Robotics の一部）、パリ、R&amp;D
-            エンジニア（パートタイム）。プログラミング言語設計、ロボットアーキテクチャ。
-            <a href="https://github.com/urbiforge/urbi">Urbi</a> カーネルと
-            <a href="https://github.com/urbiforge/libport">libport</a> に約90件のコミット：
-            liburbi の SWIG バインディング、実行時エラー、インタープリターのイントロスペクションと組み込みプリミティブ、
-            Webots・OpenHRP・OpenSSL のビルド時チェック。</li>
-          <li>2002–2008年：<a href="https://www.epita.fr/">EPITA</a>（パリ）情報工学修士。<a href="https://www.lrde.epita.fr/"><abbr title="Laboratoire de Recherche et Développement de l'EPITA">LRDE</abbr></a>
-            学生研究員。C++ のジェネリックプログラミング、画像処理ライブラリ
-            <a href="https://www.lrde.epita.fr/dload/olena/stats/unstable/scribo/authors.html">Olena</a> の開発に参加。
-            セミナー発表：<a href="https://www.lrde.epita.fr/dload/bulletin/l-air-de-rien-12-booklet.pdf" lang="fr">Une introduction à SCOOP, un paradigme C++ orienté objet</a>
-            （2008年1月、フランス語）。
-            <a href="https://www.lrde.epita.fr/dload/bulletin/l-air-de-rien-25-booklet.pdf">卒業生インタビュー</a>（2012年、フランス語）。</li>
-          <li>2001–2007年：アマチュアゲーム開発者のためのフランスの非営利団体
-            Games Creators Network 代表。</li>
-        </ul>
+        <p>My studies and first roles (2001–2009) are on the
+          <a href={`${earlier}#first-roles`}>earlier work page</a>, with more
+          detail on my research and open source work.</p>
+        <p slot="fr">Mes études et mes premiers postes (2001–2009) sont sur la
+          page <a href={`${earlier}#first-roles`}>Travaux antérieurs</a>, avec
+          plus de détails sur mes recherches et mes contributions open
+          source.</p>
+        <p slot="ja">学生時代と初期の職歴（2001–2009年）は<a href={`${earlier}#first-roles`}>「これまでの仕事」のページ</a>にあります。研究とオープンソース活動の詳細も掲載しています。</p>
       </Tr>
     </section>
 
@@ -569,142 +384,23 @@ const bayArea = t(lang, 'San Francisco Bay Area', 'Baie de San Francisco', 'サ�
       <h2 id="open-source-title">{t(lang, 'Open source', 'Open source', 'オープンソース')}</h2>
       <Tr>
         <p>I have worked in the open since my PhD, first on research software
-          for humanoid robots, then on ROS&nbsp;2 at AWS. Counts are from
-          <a href="https://github.com/thomas-moulard">GitHub</a> as of December 2026.</p>
+          for humanoid robots, then on ROS&nbsp;2 at AWS, where I started the
+          ROS&nbsp;2 Tooling Working Group. Earlier, I was the main developer
+          of RobOptim, a numerical optimization framework for robotics, and a
+          Debian package maintainer. Projects and numbers are on the
+          <a href={`${earlier}#open-source`}>earlier work page</a>.</p>
         <p slot="fr">Je travaille en open source depuis ma thèse, d'abord sur
           des logiciels de recherche pour robots humanoïdes, puis sur ROS&nbsp;2
-          chez AWS. Chiffres issus de
-          <a href="https://github.com/thomas-moulard">GitHub</a> en décembre 2026.</p>
+          chez AWS, où j'ai créé le ROS&nbsp;2 Tooling Working Group.
+          Auparavant, j'ai été le développeur principal de RobOptim, un
+          framework d'optimisation numérique pour la robotique, et mainteneur
+          de paquets Debian. Les projets et les chiffres sont sur la page
+          <a href={`${earlier}#open-source`}>Travaux antérieurs</a>.</p>
         <p slot="ja">博士課程の頃からオープンソースで開発を続けてきました。最初はヒューマノイドロボット向けの研究用ソフトウェア、その後は
-          AWS で ROS&nbsp;2 に取り組みました。数値は 2026年12月時点の
-          <a href="https://github.com/thomas-moulard">GitHub</a> のものです。</p>
+          AWS で ROS&nbsp;2 に取り組み、ROS&nbsp;2 Tooling Working Group
+          を立ち上げました。それ以前は、ロボティクス向け数値最適化フレームワーク RobOptim
+          のメイン開発者で、Debian のパッケージメンテナーも務めました。プロジェクトと数値は<a href={`${earlier}#open-source`}>「これまでの仕事」のページ</a>にあります。</p>
       </Tr>
-      <ul class="refs">
-        <li>
-          <cite>ROS&nbsp;2</cite>
-          <Tr>
-            <span class="venue">2018–2022.
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aros-tooling%20org%3Aros2%20is%3Apr%20is%3Amerged&type=pullrequests">235 merged pull requests</a>
-              and <a href="https://github.com/search?q=reviewed-by%3Athomas-moulard%20org%3Aros-tooling%20org%3Aros2%20is%3Apr%20-author%3Athomas-moulard&type=pullrequests">379 reviews</a>
-              in ros-tooling and ros2. Started the ROS&nbsp;2 Tooling Working Group.
-              <a href="#aws">Details under AWS</a>.</span>
-            <span class="venue" slot="fr">2018–2022.
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aros-tooling%20org%3Aros2%20is%3Apr%20is%3Amerged&type=pullrequests">235 pull requests fusionnées</a>
-              et <a href="https://github.com/search?q=reviewed-by%3Athomas-moulard%20org%3Aros-tooling%20org%3Aros2%20is%3Apr%20-author%3Athomas-moulard&type=pullrequests">379 revues de code</a>
-              dans ros-tooling et ros2. Création du ROS&nbsp;2 Tooling Working Group.
-              <a href="#aws">Détails dans la partie AWS</a>.</span>
-            <span class="venue" slot="ja">2018–2022年。ros-tooling と ros2 で
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aros-tooling%20org%3Aros2%20is%3Apr%20is%3Amerged&type=pullrequests">マージされた pull request 235件</a>、<a href="https://github.com/search?q=reviewed-by%3Athomas-moulard%20org%3Aros-tooling%20org%3Aros2%20is%3Apr%20-author%3Athomas-moulard&type=pullrequests">レビュー
-              379件</a>。ROS&nbsp;2 Tooling Working Group を立ち上げました。<a href="#aws">詳細は AWS の項を参照</a>。</span>
-          </Tr>
-          <span class="ref-links repos">
-            <a href="https://github.com/ros-tooling/action-ros-ci">action-ros-ci</a>
-            <a href="https://github.com/ros-tooling/setup-ros">setup-ros</a>
-            <a href="https://github.com/ros-tooling/launch_ros_sandbox">launch_ros_sandbox</a>
-            <a href="https://github.com/ros-tooling/cross_compile">cross_compile</a>
-            <a href="https://github.com/ros-tooling/action-ros-lint">action-ros-lint</a>
-            <a href="https://github.com/ros2/rosbag2">rosbag2</a>
-            <a href="https://github.com/ros2/rcutils">rcutils</a>
-          </span>
-        </li>
-        <li>
-          <cite>ROS</cite>
-          <Tr>
-            <span class="venue">2010–2014. URDF parser, console_bridge,
-              ViSP wrapper and package releases;
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aros&type=commits">61 commits</a>
-              in the ros organization and
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20repo%3Alagadic/vision_visp&type=commits">309 in vision_visp</a>, which I maintained.</span>
-            <span class="venue" slot="fr">2010–2014. Parseur URDF, console_bridge,
-              interface ROS de ViSP et publication de paquets&nbsp;;
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aros&type=commits">61 commits</a>
-              dans l'organisation ros et
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20repo%3Alagadic/vision_visp&type=commits">309 dans vision_visp</a>, dont j'étais le mainteneur.</span>
-            <span class="venue" slot="ja">2010–2014年。URDF パーサー、console_bridge、ViSP
-              ラッパー、パッケージのリリース。ros organization で
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aros&type=commits">61 コミット</a>、メンテナーを務めた
-              vision_visp で
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20repo%3Alagadic/vision_visp&type=commits">309 コミット</a>。</span>
-          </Tr>
-          <span class="ref-links repos">
-            <a href="https://github.com/ros/urdfdom">urdfdom</a>
-            <a href="https://github.com/ros/console_bridge">console_bridge</a>
-            <a href="https://github.com/ros/rosdistro">rosdistro</a>
-            <a href="https://github.com/lagadic/vision_visp">vision_visp</a>
-          </span>
-        </li>
-        <li>
-          <cite>Debian</cite>
-          <Tr>
-            <span class="venue">2012–2014. Package maintainer in the
-              Debian Science team: packaged RobOptim, Choreonoid and the ROS
-              URDF libraries, and did the first Debian packaging of PCL. Listed
-              as a maintainer or uploader of 60 source packages, most of them
-              ROS&nbsp;1 core packages.</span>
-            <span class="venue" slot="fr">2012–2014. Mainteneur de paquets dans
-              l'équipe Debian Science&nbsp;: paquets de RobOptim, de Choreonoid et
-              des bibliothèques URDF de ROS, et premier paquet Debian de PCL.
-              Mainteneur ou uploader de 60 paquets source, pour la plupart des
-              paquets du cœur de ROS&nbsp;1.</span>
-            <span class="venue" slot="ja">2012–2014年。Debian Science
-              チームのパッケージメンテナー。RobOptim、Choreonoid、ROS の URDF
-              ライブラリをパッケージ化し、PCL を初めて Debian
-              パッケージにしました。60 のソースパッケージのメンテナーまたはアップローダーで、その多くは
-              ROS&nbsp;1 のコアパッケージです。</span>
-          </Tr>
-          <span class="ref-links repos">
-            <a href="https://tracker.debian.org/pkg/roboptim-core">roboptim-core</a>
-            <a href="https://tracker.debian.org/pkg/choreonoid">choreonoid</a>
-            <a href="https://tracker.debian.org/pkg/urdfdom">urdfdom</a>
-            <a href="https://tracker.debian.org/pkg/console-bridge">console-bridge</a>
-            <a href="https://tracker.debian.org/pkg/pcl">pcl</a>
-            <a href="https://tracker.debian.org/pkg/ros-ros-comm">ros-ros-comm</a>
-          </span>
-        </li>
-        <li>
-          <cite>RobOptim</cite>
-          <Tr>
-            <span class="venue">2009–2016. Numerical optimization framework for
-              robotics; main developer,
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aroboptim&type=commits">about 1,900 commits</a>.</span>
-            <span class="venue" slot="fr">2009–2016. Framework d'optimisation
-              numérique pour la robotique&nbsp;; développeur principal,
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aroboptim&type=commits">environ 1&nbsp;900 commits</a>.</span>
-            <span class="venue" slot="ja">2009–2016年。ロボティクス向け数値最適化フレームワーク。メイン開発者として
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aroboptim&type=commits">約 1,900 コミット</a>。</span>
-          </Tr>
-          <span class="ref-links repos">
-            <a href="https://github.com/roboptim/roboptim-core">roboptim-core</a>
-            <a href="https://github.com/roboptim/roboptim-trajectory">roboptim-trajectory</a>
-            <a href="https://github.com/roboptim/roboptim-retargeting">roboptim-retargeting</a>
-          </span>
-        </li>
-        <li>
-          <cite>{t(lang, 'Humanoid robot control', 'Contrôle de robots humanoïdes', 'ヒューマノイドロボット制御')} (Stack of Tasks, JRL, LAAS)</cite>
-          <Tr>
-            <span class="venue">2009–2014. Control, walking and build tooling
-              for the HRP-2 humanoid robot; about 2,200 commits across
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Astack-of-tasks&type=commits">stack-of-tasks</a>,
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Ajrl-umi3218&type=commits">jrl-umi3218</a> and
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Alaas&type=commits">laas</a>.</span>
-            <span class="venue" slot="fr">2009–2014. Contrôle, marche et outils
-              de compilation pour le robot humanoïde HRP-2&nbsp;; environ
-              2&nbsp;200 commits dans
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Astack-of-tasks&type=commits">stack-of-tasks</a>,
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Ajrl-umi3218&type=commits">jrl-umi3218</a> et
-              <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Alaas&type=commits">laas</a>.</span>
-            <span class="venue" slot="ja">2009–2014年。ヒューマノイドロボット HRP-2
-              の制御、歩行、ビルドツール。<a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Astack-of-tasks&type=commits">stack-of-tasks</a>、<a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Ajrl-umi3218&type=commits">jrl-umi3218</a>、<a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Alaas&type=commits">laas</a>
-              で合計約 2,200 コミット。</span>
-          </Tr>
-          <span class="ref-links repos">
-            <a href="https://github.com/stack-of-tasks/dynamic-graph">dynamic-graph</a>
-            <a href="https://github.com/stack-of-tasks/sot-core">sot-core</a>
-            <a href="https://github.com/stack-of-tasks/dynamic_graph_bridge">dynamic_graph_bridge</a>
-            <a href="https://github.com/jrl-umi3218/jrl-cmakemodules">jrl-cmakemodules</a>
-          </span>
-        </li>
-      </ul>
     </section>
 
     <section id="talks" aria-labelledby="talks-title">
