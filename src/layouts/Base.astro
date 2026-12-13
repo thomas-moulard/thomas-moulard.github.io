@@ -50,7 +50,7 @@ const desc = description ?? t(lang, SITE_DESCRIPTION, SITE_DESCRIPTION_FR, SITE_
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f7f6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1312" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href={canonical}>
+  {!noindex && <link rel="canonical" href={canonical}>}
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -179,13 +179,14 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
           const visibleStart = list.scrollLeft + 20;
           const visibleEnd = list.scrollLeft + list.clientWidth - 56;
           if (left < visibleStart || left + link.offsetWidth > visibleEnd) {
-            list.scrollTo({ left: left - (list.clientWidth - link.offsetWidth) / 2, behavior: shown < 0 ? 'auto' : 'smooth' });
+            list.scrollTo({ left: left - (list.clientWidth - link.offsetWidth) / 2, behavior: shown < 0 || reduceMotion.matches ? 'auto' : 'smooth' });
           }
         }
         shown = current;
       };
       // Fade the edge of the section list that has more links to scroll to.
       const list = document.querySelector<HTMLElement>('.toc ul');
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
       let shown = -1;
       const markOverflow = () => {
         if (!list) return;

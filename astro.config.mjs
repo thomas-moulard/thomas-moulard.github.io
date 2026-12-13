@@ -6,6 +6,9 @@ export default defineConfig({
   site: 'https://moulard.net',
   // Keep source whitespace so inline tags like <strong> keep their spaces.
   compressHTML: false,
+  // The stylesheet is small (~15 KB): inline it so the first paint doesn't
+  // wait for a separate CSS request.
+  build: { inlineStylesheets: 'always' },
   integrations: [
     // The home page also exists in French (/fr/) and Japanese (/ja/), see
     // src/i18n.ts: list all versions with hreflang links in the sitemap.

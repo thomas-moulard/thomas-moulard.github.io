@@ -20,36 +20,38 @@ const en = lang === 'en';
 const stop = t(lang, '.', '.', '。');
 const sep = t(lang, ', ', ', ', '、');
 const withLabel = t(lang, 'With:', 'Avec :', '共同研究者：');
+// Structured data for search engines: a profile page about a person
+// (https://developers.google.com/search/docs/appearance/structured-data/profile-page).
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  inLanguage: lang,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': 'https://moulard.net/#person',
+    name: 'Thomas Moulard',
+    url: 'https://moulard.net/',
+    image: 'https://moulard.net/avatar.jpg',
+    jobTitle: 'Senior Manager, AI/ML Engineering',
+    worksFor: { '@type': 'Organization', name: 'General Motors', url: 'https://www.gm.com/' },
+    knowsAbout: ['Simulation', 'Autonomous vehicles', 'Robotics', 'ROS 2', 'Engineering leadership'],
+    knowsLanguage: ['fr', 'en', 'ja'],
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Institut National Polytechnique de Toulouse' },
+      { '@type': 'CollegeOrUniversity', name: 'EPITA' },
+    ],
+    sameAs: [
+      'https://github.com/thomas-moulard',
+      'https://www.linkedin.com/in/moulard',
+      'https://scholar.google.com/citations?user=HDaEXIMAAAAJ',
+    ],
+  },
+};
 const bayArea = t(lang, 'San Francisco Bay Area', 'Baie de San Francisco', 'サンフランシスコ・ベイエリア');
 ---
 <Base ogType="profile">
-  <script type="application/ld+json" slot="head" is:inline>
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Thomas Moulard",
-    "url": "https://moulard.net/",
-    "image": "https://moulard.net/avatar.jpg",
-    "jobTitle": "Senior Manager, AI/ML Engineering",
-    "worksFor": { "@type": "Organization", "name": "General Motors" },
-    "knowsAbout": [
-      "Simulation",
-      "Autonomous vehicles",
-      "Robotics",
-      "ROS 2",
-      "Engineering leadership"
-    ],
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "Institut National Polytechnique de Toulouse" },
-      { "@type": "CollegeOrUniversity", "name": "EPITA" }
-    ],
-    "sameAs": [
-      "https://github.com/thomas-moulard",
-      "https://www.linkedin.com/in/moulard",
-      "https://scholar.google.com/citations?user=HDaEXIMAAAAJ"
-    ]
-  }
-  </script>
+  <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(profile)} />
 
   <nav slot="nav" class="toc" aria-label={t(lang, 'Sections', 'Sections', 'セクション')}>
     <ul>

@@ -1,3 +1,15 @@
+/* Arial resized to IBM Plex Sans's width and line metrics, shown until the
+   web font loads, so text doesn't reflow (and move the page) when it does.
+   Values measured from the font files (Liberation Sans has Arial's metrics). */
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 100.85%;
+  ascent-override: 101.64%;
+  descent-override: 27.27%;
+  line-gap-override: 0%;
+}
+
 /* moulard.net: one stylesheet, light and dark themes from the OS setting.
    Look: "engineering" direction. IBM Plex Sans for text, IBM Plex Mono for
    dates, labels and section numbers, one teal accent. Fonts are self-hosted
@@ -16,7 +28,7 @@
   --tag-bg: #e6eeec;
   --dots: #c9d0ce;
 
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans JP", sans-serif;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans JP", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --measure: 50rem;
   --radius: 10px;
@@ -25,7 +37,7 @@
 /* Japanese home page (/ja/): Latin text stays in IBM Plex; Japanese text uses
    the system's Japanese font (a Japanese web font would be 1-2 MB). */
 :root:lang(ja) {
-  --font-sans: "IBM Plex Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Fallback", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
   --font-mono: "IBM Plex Mono", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, monospace;
 }
 :root:lang(ja) body { line-break: strict; }
