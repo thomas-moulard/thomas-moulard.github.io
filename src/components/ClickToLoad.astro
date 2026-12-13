@@ -1,0 +1,78 @@
+---
+// A thumbnail that turns into an embedded player (video or slides) only when
+// clicked, so visitors make no request to YouTube, Vimeo or SlideShare until
+// they ask for it. Without JavaScript the link opens the original page.
+//
+// The thumbnail is downloaded at build time and served from this site as
+// WebP. If it can't be downloaded (e.g. no network during the build), the
+// page falls back to the remote thumbnail URL when one was given as a string,
+// or else shows a plain title card, instead of failing.
+import { getImage } from 'astro:assets';
+
+interface Props {
+  /** Page opened without JavaScript, or with Ctrl/Cmd-click. */
+  href: string;
+  /** URL of the iframe that replaces the thumbnail on click. */
+  embed: string;
+  title: string;
+  caption: string;
+  /**
+   * Remote thumbnail. A string is also used as is if it can't be downloaded;
+   * a function (e.g. an oEmbed lookup) falls back to a title card.
+   */
+  thumbnail?: string | (() => Promise<string | undefined>);
+  kind?: 'video' | 'slides';
+}
+const { href, embed, title, caption, thumbnail, kind = 'video' } = Astro.props;
+
+let thumb: string | undefined;
+try {
+  const remote = typeof thumbnail === 'function' ? await thumbnail() : thumbnail;
+  if (remote) {
+    const response = await fetch(remote, { method: 'HEAD' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const image = await getImage({ src: remote, width: 480, height: 270, fit: 'cover', format: 'webp' });
+    thumb = image.src;
+  }
+} catch (error) {
+  if (typeof thumbnail === 'string') thumb = thumbnail;
+  console.warn(`[ClickToLoad] Thumbnail for "${title}" not downloaded: ${(error as Error).message}`);
+}
+const action = kind === 'slides' ? 'View slides' : 'Play video';
+---
+<figure class={`embed embed-${kind}`}>
+  <a class="yt" href={href} data-embed={embed} data-title={title} data-kind={kind}
+     aria-label={`${action}: ${title}`}>
+    {thumb
+      ? <img src={thumb} alt="" loading="lazy" decoding="async" width="480" height="270" />
+      : <span class="yt-card" aria-hidden="true">{title}</span>}
+    {kind === 'slides' ? (
+      <svg class="yt-play" viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r="28" />
+        <path d="M17 19h22v15H17zM28 34v5M22 41h12" fill="none" stroke-width="2.5" stroke-linejoin="round" />
+      </svg>
+    ) : (
+      <svg class="yt-play" viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r="28" />
+        <path d="M23 18 39 28 23 38z" />
+      </svg>
+    )}
+  </a>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[data-embed]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const iframe = document.createElement('iframe');
+    iframe.src = link.dataset.embed!;
+    iframe.title = link.dataset.title ?? '';
+    iframe.className = `embed-frame embed-frame-${link.dataset.kind}`;
+    iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    iframe.allowFullscreen = true;
+    link.replaceWith(iframe);
+    iframe.focus();
+  });
+</script>

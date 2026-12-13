@@ -7,7 +7,7 @@ export default defineConfig({
   // Keep source whitespace so inline tags like <strong> keep their spaces.
   compressHTML: false,
   integrations: [sitemap()],
-  // Video thumbnails are downloaded from YouTube at build time and served
-  // from this site (src/components/Video.astro).
-  image: { domains: ['i.ytimg.com'] },
+  // Video and slide thumbnails are downloaded at build time and served from
+  // this site (src/components/ClickToLoad.astro).
+  image: { domains: ['i.ytimg.com', 'i.vimeocdn.com', 'cdn.slidesharecdn.com'] },
 });

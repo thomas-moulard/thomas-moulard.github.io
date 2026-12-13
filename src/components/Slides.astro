@@ -1,0 +1,19 @@
+---
+// Click-to-view SlideShare deck, see ClickToLoad.astro.
+import ClickToLoad from './ClickToLoad.astro';
+
+interface Props {
+  url: string;
+  /** Embed key, from the deck's "Share > Embed" code (embed_code/key/...). */
+  embedKey: string;
+  thumbnail: string;
+  title: string;
+  caption: string;
+}
+const { url, embedKey, thumbnail, title, caption } = Astro.props;
+// Passed as a function so a failed download shows a title card rather than
+// loading the thumbnail from SlideShare.
+const findThumbnail = async () => thumbnail;
+---
+<ClickToLoad kind="slides" href={url} embed={`https://www.slideshare.net/slideshow/embed_code/key/${embedKey}`}
+             title={title} caption={caption} thumbnail={findThumbnail} />

@@ -365,7 +365,9 @@ main > section:first-child h2 { margin-top: 2rem; }
 }
 .role-media figure { margin: 0; min-width: 0; }
 .role-media iframe,
-.role-media .yt {
+.role-media .yt,
+.talk-media iframe,
+.talk-media .yt {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -378,22 +380,26 @@ main > section:first-child h2 { margin-top: 2rem; }
 @media (max-width: 560px) {
   .role-media { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 }
-/* Click-to-play thumbnail (src/components/Video.astro) */
-.role-media .yt {
+/* Click-to-play thumbnail (src/components/ClickToLoad.astro) */
+.role-media .yt,
+.talk-media .yt {
   position: relative;
   overflow: hidden;
   border-radius: 6px;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 16px rgb(0 0 0 / 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.role-media .yt:hover {
+.role-media .yt:hover,
+.talk-media .yt:hover {
   transform: translateY(-2px);
   box-shadow: 0 2px 4px rgb(0 0 0 / 0.1), 0 12px 28px rgb(0 0 0 / 0.14);
 }
 @media (prefers-reduced-motion: reduce) {
-  .role-media .yt, .role-media .yt:hover { transition: none; transform: none; }
+  .role-media .yt, .role-media .yt:hover,
+  .talk-media .yt, .talk-media .yt:hover { transition: none; transform: none; }
 }
-.role-media .yt img {
+.role-media .yt img,
+.talk-media .yt img {
   width: 100%;
   height: 100%;
   object-fit: cover; /* crops the letterbox bars of YouTube's 4:3 thumbnails */
@@ -415,7 +421,53 @@ main > section:first-child h2 { margin-top: 2rem; }
 .yt:focus-visible .yt-play path { fill: #fff; }
 .yt:hover img { filter: brightness(0.9); }
 .yt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.role-media figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.35rem; }
+/* Shown instead of a thumbnail when none could be downloaded at build time. */
+.yt { text-decoration: none; }
+.yt-card {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  padding: 0.75rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: #fff;
+  background: linear-gradient(135deg, #0a766b, #0d3b37);
+}
+.embed-slides .yt-play path { fill: none; stroke: #111; }
+.embed-slides .yt:hover .yt-play path,
+.embed-slides .yt:focus-visible .yt-play path { fill: none; stroke: #fff; }
+.role-media figcaption,
+.talk-media figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.35rem; }
+
+/* Talks page (src/pages/talks.astro) */
+.talks-page h1 { font-size: 2rem; margin-top: 2rem; }
+.talks-page .lede { color: var(--muted); }
+.talks { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.talks > li { padding: 1.5rem 0; border-top: 1px solid var(--border); }
+.talks > li:first-child { border-top: 0; }
+.talks h2 {
+  display: block;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+}
+.talks h2::after { content: none; }
+.talks .venue { color: var(--muted); margin: 0.35rem 0 0.75rem; }
+.talk-media {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 26rem));
+  gap: 1rem 1.25rem;
+  margin: 1rem 0 0.5rem;
+}
+.talk-media figure { margin: 0; min-width: 0; }
+/* Once opened, a player gets room to be used. */
+.talk-media figure:has(iframe) { grid-column: 1 / -1; max-width: 60rem; }
+.talk-media iframe.embed-frame-slides { aspect-ratio: 4 / 3; }
+@media (max-width: 560px) {
+  .talk-media { grid-template-columns: minmax(0, 1fr); }
+}
 
 .contrib { padding-left: 1.2rem; }
 .contrib > li { margin-bottom: 0.4rem; }

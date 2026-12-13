@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import Slides from '../components/Slides.astro';
+import { talks } from '../data/talks';
+---
+<Base title="Talks" description="Talks by Thomas Moulard on ROS 2, robotics code quality and cloud robotics, with slides and recordings.">
+  <section aria-labelledby="talks-title" class="talks-page">
+    <h1 id="talks-title">Talks</h1>
+    <p class="lede">Slides and recordings of my talks. Videos and slides load
+      from Vimeo or SlideShare only when you click them.</p>
+    <ol class="talks">
+      {talks.map((t) => (
+        <li>
+          <article>
+            <h2>{t.title}</h2>
+            <p class="venue">{t.event}. <time datetime={t.date}>{t.when}</time>.</p>
+            <p>{t.summary}</p>
+            {(t.vimeo || t.slides) && (
+              <div class="talk-media">
+                {t.vimeo && (
+                  <Video provider="vimeo" id={t.vimeo.id} hash={t.vimeo.hash}
+                         title={t.title} caption="Recording (Vimeo)." />
+                )}
+                {t.slides && (
+                  <Slides url={t.slides.url} embedKey={t.slides.key} thumbnail={t.slides.thumbnail}
+                          title={t.title} caption="Slides (SlideShare)." />
+                )}
+              </div>
+            )}
+            <p class="ref-links">
+              {t.vimeo && <a href={`https://vimeo.com/${t.vimeo.id}${t.vimeo.hash ? `/${t.vimeo.hash}` : ''}`}>Recording</a>}
+              {t.slides && <a href={t.slides.url}>Slides</a>}
+              {t.links?.map((l) => <a href={l.href}>{l.label}</a>)}
+            </p>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
