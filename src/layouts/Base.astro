@@ -103,6 +103,19 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
 
   {isHome ? (
     <div class="sidebar">
+    <nav class="lang-switch" aria-label={t(lang, 'Language', 'Langue', '言語')}>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <circle cx="8" cy="8" r="6.5" />
+        <path d="M1.5 8h13M8 1.5c-2.2 2.4-2.2 10.6 0 13M8 1.5c2.2 2.4 2.2 10.6 0 13" />
+      </svg>
+      <ul>
+        {LANGS.map((l) => (
+          <li>
+            <a href={HOME[l]} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>{LANG_NAME[l]}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     <header class="site-header">
       <img class="avatar" src={AVATAR_SMALL} width="120" height="120" alt={t(lang, 'Portrait of Thomas Moulard', 'Portrait de Thomas Moulard', 'Thomas Moulard の写真')}>
       <div>
@@ -117,9 +130,6 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
           <li><a href="https://scholar.google.com/citations?user=HDaEXIMAAAAJ">Google Scholar</a></li>
           <li><a href="/cv.pdf">{t(lang, 'CV (PDF)', 'CV (PDF, en anglais)', '履歴書（PDF・英語）')}</a></li>
           {hasBlog && <li><a href="/blog/">Blog</a></li>}
-          {LANGS.filter((l) => l !== lang).map((l) => (
-            <li><a href={HOME[l]} hreflang={l} lang={l}>{LANG_NAME[l]}</a></li>
-          ))}
         </ul>
       </div>
     </header>

@@ -184,6 +184,48 @@ strong { font-weight: 600; }
   white-space: nowrap;
 }
 
+/* Language switch (home pages): a segmented control above the header, the
+   current language filled in. */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 1rem;
+}
+.lang-switch svg {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  flex: none;
+}
+.lang-switch ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+}
+.lang-switch a {
+  display: block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lang-switch a:hover { color: var(--text); background: var(--tag-bg); }
+.lang-switch a[aria-current] {
+  background: var(--accent);
+  color: var(--bg);
+}
+.lang-switch + .site-header { padding-top: 1rem; }
+
 /* Phones: small photo beside the name so the page content starts on the
    first screen. */
 @media (max-width: 560px) {
@@ -196,6 +238,7 @@ strong { font-weight: 600; }
   .site-header:not(.compact) h1 { font-size: 1.75rem; }
   .site-header:not(.compact) .tagline { font-size: 1rem; margin-top: 0.2rem; }
   .site-header:not(.compact) .location { margin-bottom: 0.5rem; }
+  .lang-switch + .site-header:not(.compact) { padding-top: 0.75rem; }
 }
 
 /* Section nav, sticky on scroll */
@@ -543,6 +586,10 @@ main > section:first-child h2 { margin-top: 2rem; }
     background-image: radial-gradient(var(--dots) 1px, transparent 1px);
     background-size: 16px 16px;
   }
+  .home .sidebar .lang-switch {
+    justify-content: flex-start;
+    padding: 0 0 1.75rem;
+  }
   .home .sidebar .site-header {
     flex-direction: column;
     align-items: flex-start;
@@ -662,7 +709,7 @@ body.home > .consent {
 /* Print, also used to generate /cv.pdf (scripts/cv-pdf.mjs). */
 @media print {
   html { font-size: 10.5px; }
-  .toc, .skip-link, .role-media, .consent, .site-footer, #timeline,
+  .toc, .lang-switch, .skip-link, .role-media, .consent, .site-footer, #timeline,
   .links a[href$=".pdf"] { display: none; }
   .print-only { display: inline; }
   body { background: #fff; color: #000; }
