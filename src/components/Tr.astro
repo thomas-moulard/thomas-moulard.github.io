@@ -1,19 +1,23 @@
 ---
-// English text with its French translation next to it:
+// English text with its French and Japanese translations next to it:
 //
 //   <Tr>
 //     <p>English text.</p>
 //     <p slot="fr">Texte en français.</p>
+//     <p slot="ja">日本語のテキスト。</p>
 //   </Tr>
 //
-// Renders the default slot on the English home page and the "fr" slot on the
-// French one (/fr/). The build fails if the French text is missing, so new
-// English text can't silently show up untranslated on the French page.
+// Renders the default slot on the English home page, and the "fr" or "ja"
+// slot on the French (/fr/) or Japanese (/ja/) one. The build fails if a
+// translation is missing, so new English text can't silently show up
+// untranslated on the other pages.
 import { langOf } from '../i18n';
 
-if (!Astro.slots.has('fr')) {
-  throw new Error(`<Tr> without French text (slot="fr") on ${Astro.url.pathname}`);
+for (const lang of ['fr', 'ja']) {
+  if (!Astro.slots.has(lang)) {
+    throw new Error(`<Tr> without ${lang} text (slot="${lang}") on ${Astro.url.pathname}`);
+  }
 }
-const fr = langOf(Astro.url) === 'fr';
+const lang = langOf(Astro.url);
 ---
-{fr ? <slot name="fr" /> : <slot />}
+{lang === 'fr' ? <slot name="fr" /> : lang === 'ja' ? <slot name="ja" /> : <slot />}

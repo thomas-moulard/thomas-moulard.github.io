@@ -22,6 +22,16 @@
   --radius: 10px;
 }
 
+/* Japanese home page (/ja/): Latin text stays in IBM Plex; Japanese text uses
+   the system's Japanese font (a Japanese web font would be 1-2 MB). */
+:root:lang(ja) {
+  --font-sans: "IBM Plex Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+  --font-mono: "IBM Plex Mono", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, monospace;
+}
+:root:lang(ja) body { line-break: strict; }
+/* Japanese has no italics: show emphasis in bold instead. */
+:lang(ja) em { font-style: normal; font-weight: 600; }
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0f1312;

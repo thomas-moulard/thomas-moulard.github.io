@@ -8,7 +8,7 @@
 // page falls back to the remote thumbnail URL when one was given as a string,
 // or else shows a plain title card, instead of failing.
 import { getImage } from 'astro:assets';
-import { langOf, t } from '../i18n';
+import { colon, langOf, t } from '../i18n';
 
 interface Props {
   /** Page opened without JavaScript, or with Ctrl/Cmd-click. */
@@ -41,12 +41,12 @@ try {
 }
 const lang = langOf(Astro.url);
 const action = kind === 'slides'
-  ? t(lang, 'View slides', 'Voir les slides')
-  : t(lang, 'Play video', 'Lire la vidéo');
+  ? t(lang, 'View slides', 'Voir les slides', 'スライドを表示')
+  : t(lang, 'Play video', 'Lire la vidéo', '動画を再生');
 ---
 <figure class={`embed embed-${kind}`}>
   <a class="yt" href={href} data-embed={embed} data-title={title} data-kind={kind}
-     aria-label={`${action}${t(lang, ':', '\u00a0:')} ${title}`}>
+     aria-label={`${action}${colon(lang)}${title}`}>
     {thumb
       ? <img src={thumb} alt="" loading="lazy" decoding="async" width="480" height="270" />
       : <span class="yt-card" aria-hidden="true">{title}</span>}

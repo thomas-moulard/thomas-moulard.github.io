@@ -3,9 +3,12 @@ export const SITE_DESCRIPTION =
   'Thomas Moulard leads engineering teams that build simulation and testing tools for autonomous vehicles, currently at General Motors.';
 export const SITE_DESCRIPTION_FR =
   "Thomas Moulard dirige des équipes d'ingénierie qui développent des outils de simulation et de test pour les véhicules autonomes, aujourd'hui chez General Motors.";
+export const SITE_DESCRIPTION_JA =
+  'Thomas Moulard は、自動運転車向けのシミュレーション・テストツールを開発するエンジニアリングチームを率いています。現在は General Motors に所属しています。';
 /** Role shown after the name in the home page title and in link previews. */
 export const SITE_ROLE = 'Senior Engineering Manager at General Motors';
 export const SITE_ROLE_FR = 'Senior Engineering Manager chez General Motors';
+export const SITE_ROLE_JA = 'General Motors シニアエンジニアリングマネージャー';
 /** Portrait, served from public/. avatar.jpg is 400px, avatar-240.jpg is 240px. */
 export const AVATAR = '/avatar.jpg';
 export const AVATAR_SMALL = '/avatar-240.jpg';

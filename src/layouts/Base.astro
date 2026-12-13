@@ -7,11 +7,11 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
 import {
-  SITE_TITLE, SITE_ROLE, SITE_ROLE_FR, SITE_DESCRIPTION, SITE_DESCRIPTION_FR, AVATAR_SMALL, OG_IMAGE,
+  SITE_TITLE, SITE_ROLE, SITE_ROLE_FR, SITE_ROLE_JA, SITE_DESCRIPTION, SITE_DESCRIPTION_FR, SITE_DESCRIPTION_JA, AVATAR_SMALL, OG_IMAGE,
   GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION, GA_MEASUREMENT_ID,
 } from '../consts';
 import { getPosts } from '../posts';
-import { HOME, langOf, t } from '../i18n';
+import { HOME, LANGS, LANG_NAME, OG_LOCALE, langOf, t } from '../i18n';
 
 interface Props {
   title?: string;
@@ -30,14 +30,14 @@ const {
 } = Astro.props;
 
 const lang = langOf(Astro.url);
-const isHome = Astro.url.pathname === HOME.en || Astro.url.pathname === HOME.fr;
-const role = t(lang, SITE_ROLE, SITE_ROLE_FR);
+const isHome = LANGS.some((l) => Astro.url.pathname === HOME[l]);
+const role = t(lang, SITE_ROLE, SITE_ROLE_FR, SITE_ROLE_JA);
 const homeTitle = `${SITE_TITLE} · ${role}`;
 const fullTitle = title ? `${title} · ${SITE_TITLE}` : homeTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(OG_IMAGE, Astro.site);
 const hasBlog = (await getPosts()).length > 0;
-const desc = description ?? t(lang, SITE_DESCRIPTION, SITE_DESCRIPTION_FR);
+const desc = description ?? t(lang, SITE_DESCRIPTION, SITE_DESCRIPTION_FR, SITE_DESCRIPTION_JA);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -58,8 +58,7 @@ const desc = description ?? t(lang, SITE_DESCRIPTION, SITE_DESCRIPTION_FR);
   <link rel="sitemap" href="/sitemap-index.xml">
   {isHome && (
     <>
-      <link rel="alternate" hreflang="en" href={new URL(HOME.en, Astro.site)}>
-      <link rel="alternate" hreflang="fr" href={new URL(HOME.fr, Astro.site)}>
+      {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(HOME[l], Astro.site)}>)}
       <link rel="alternate" hreflang="x-default" href={new URL(HOME.en, Astro.site)}>
     </>
   )}
@@ -68,8 +67,8 @@ const desc = description ?? t(lang, SITE_DESCRIPTION, SITE_DESCRIPTION_FR);
   <meta property="og:type" content={ogType}>
   <meta property="og:url" content={canonical}>
   <meta property="og:site_name" content={SITE_TITLE}>
-  <meta property="og:locale" content={t(lang, 'en_US', 'fr_FR')}>
-  {isHome && <meta property="og:locale:alternate" content={t(lang, 'fr_FR', 'en_US')}>}
+  <meta property="og:locale" content={OG_LOCALE[lang]}>
+  {isHome && LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]}>)}
   <meta property="og:title" content={title ?? homeTitle}>
   <meta property="og:description" content={desc}>
   <meta property="og:image" content={ogImage}>
@@ -100,26 +99,27 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
   <slot name="head" />
 </head>
 <body class={isHome ? 'home' : undefined}>
-  <a class="skip-link" href="#main">{t(lang, 'Skip to content', 'Aller au contenu')}</a>
+  <a class="skip-link" href="#main">{t(lang, 'Skip to content', 'Aller au contenu', '本文へ移動')}</a>
 
   {isHome ? (
     <div class="sidebar">
     <header class="site-header">
-      <img class="avatar" src={AVATAR_SMALL} width="120" height="120" alt={t(lang, 'Portrait of Thomas Moulard', 'Portrait de Thomas Moulard')}>
+      <img class="avatar" src={AVATAR_SMALL} width="120" height="120" alt={t(lang, 'Portrait of Thomas Moulard', 'Portrait de Thomas Moulard', 'Thomas Moulard の写真')}>
       <div>
         <h1>Thomas Moulard</h1>
         <p class="tagline">{t(lang, 'Engineering leader. Simulation, autonomous vehicles and robotics.',
-                                  "Responsable d'ingénierie. Simulation, véhicules autonomes et robotique.")}</p>
-        <p class="location">{t(lang, 'San Francisco Bay Area', 'Baie de San Francisco')}</p>
-        <ul class="links" aria-label={t(lang, 'Profiles', 'Profils')}>
+                                  "Responsable d'ingénierie. Simulation, véhicules autonomes et robotique.",
+                                  'エンジニアリングリーダー。シミュレーション、自動運転、ロボティクス。')}</p>
+        <p class="location">{t(lang, 'San Francisco Bay Area', 'Baie de San Francisco', 'サンフランシスコ・ベイエリア')}</p>
+        <ul class="links" aria-label={t(lang, 'Profiles', 'Profils', 'プロフィール')}>
           <li><a href="https://www.linkedin.com/in/moulard">LinkedIn</a></li>
           <li><a href="https://github.com/thomas-moulard">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?user=HDaEXIMAAAAJ">Google Scholar</a></li>
-          <li><a href="/cv.pdf">{t(lang, 'CV (PDF)', 'CV (PDF, en anglais)')}</a></li>
+          <li><a href="/cv.pdf">{t(lang, 'CV (PDF)', 'CV (PDF, en anglais)', '履歴書（PDF・英語）')}</a></li>
           {hasBlog && <li><a href="/blog/">Blog</a></li>}
-          {lang === 'en'
-            ? <li><a href={HOME.fr} hreflang="fr" lang="fr">Français</a></li>
-            : <li><a href={HOME.en} hreflang="en" lang="en">English</a></li>}
+          {LANGS.filter((l) => l !== lang).map((l) => (
+            <li><a href={HOME[l]} hreflang={l} lang={l}>{LANG_NAME[l]}</a></li>
+          ))}
         </ul>
       </div>
     </header>
@@ -197,7 +197,10 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
   <footer class="site-footer">
     <p>© {new Date().getFullYear()} Thomas Moulard</p>
     {GA_MEASUREMENT_ID && (
-      lang === 'fr' ? (
+      lang === 'ja' ? (
+        <p class="privacy">このサイトでは、許可いただいた場合に限り、訪問数の計測に
+          Google Analytics を使用します。<button type="button" class="link-button" data-consent-open>設定を変更する</button></p>
+      ) : lang === 'fr' ? (
         <p class="privacy">Ce site utilise Google Analytics pour compter les visites,
           seulement si vous l'acceptez. <button type="button" class="link-button" data-consent-open>Modifier votre choix</button></p>
       ) : (
@@ -209,13 +212,14 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
 
   {GA_MEASUREMENT_ID && (
     <>
-      <div class="consent" role="region" aria-label={t(lang, 'Analytics choice', 'Mesure d\'audience')} hidden>
+      <div class="consent" role="region" aria-label={t(lang, 'Analytics choice', 'Mesure d\'audience', 'アクセス解析の設定')} hidden>
         <p>{t(lang,
           'May this site use Google Analytics to count visits? It sets cookies. Nothing is tracked unless you allow it.',
-          'Ce site peut-il utiliser Google Analytics pour compter les visites\u00a0? Cela dépose des cookies. Rien n\'est mesuré sans votre accord.')}</p>
+          'Ce site peut-il utiliser Google Analytics pour compter les visites\u00a0? Cela dépose des cookies. Rien n\'est mesuré sans votre accord.',
+          '訪問数の計測に Google Analytics を使用してもよろしいですか？ Cookie が保存されます。許可しない限り、計測は行いません。')}</p>
         <div class="consent-actions">
-          <button type="button" data-consent="granted">{t(lang, 'Allow', 'Accepter')}</button>
-          <button type="button" data-consent="denied">{t(lang, 'Decline', 'Refuser')}</button>
+          <button type="button" data-consent="granted">{t(lang, 'Allow', 'Accepter', '許可する')}</button>
+          <button type="button" data-consent="denied">{t(lang, 'Decline', 'Refuser', '拒否する')}</button>
         </div>
       </div>
       <script is:inline>

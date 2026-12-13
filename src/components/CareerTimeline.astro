@@ -3,7 +3,7 @@
 // span drawn on a shared year axis. Built at build time, no JavaScript.
 // Data: src/data/timeline.ts.
 import { groups, type Item, type Span } from '../data/timeline';
-import { langOf, month, present, t } from '../i18n';
+import { colon, langOf, month, present, t } from '../i18n';
 
 const lang = langOf(Astro.url);
 
@@ -25,19 +25,21 @@ const length = (s: Span) => (s.end ? toMonths(s.end) : nowMonths) - toMonths(s.s
 // Long spans carry their label inside the bar, short ones above it. In the
 // "Based in" lane, short stays are left unlabeled to avoid clutter.
 const bars = (item: Item, lane: string) => {
-  const fr = lang === 'fr' ? item.fr ?? {} : {};
-  const name = fr.name ?? item.name;
-  const detail = fr.detail ?? item.detail;
-  const label = fr.short ?? item.short ?? name;
+  const tr = (lang === 'en' ? undefined : item[lang]) ?? {};
+  const name = tr.name ?? item.name;
+  const detail = tr.detail ?? item.detail;
+  const label = tr.short ?? item.short ?? name;
   return item.spans.map((s) => {
     const months = length(s);
     const show = lane !== 'location' || months >= 12;
-    const inside = months >= label.length * 2.6 + 5;
+    // Japanese characters are about twice as wide as Latin ones.
+    const width = [...label].reduce((w, c) => w + (c.charCodeAt(0) > 0x2e80 ? 2 : 1), 0);
+    const inside = months >= width * 2.6 + 5;
     return {
       style: `left:${pct(toMonths(s.start))};width:${pct(months)}`,
       label: show ? label : '',
       inside,
-      title: `${name}${detail ? `, ${detail}` : ''}${t(lang, ':', '\u00a0:')} ${range(s)}`,
+      title: `${name}${detail ? `${t(lang, ', ', ', ', '、')}${detail}` : ''}${colon(lang)}${range(s)}`,
     };
   });
 };
@@ -46,7 +48,8 @@ const years = Array.from({ length: endYear - START_YEAR + 1 }, (_, i) => START_Y
   .filter((y) => y % 5 === 0);
 ---
 <div class="ct" role="img" aria-label={t(lang, 'Career timeline chart. Each role is detailed in the list below.',
-  'Graphique chronologique du parcours. Chaque poste est détaillé dans la liste ci-dessous.')}>
+  'Graphique chronologique du parcours. Chaque poste est détaillé dans la liste ci-dessous.',
+  '経歴の年表。各職歴の詳細は下の一覧にあります。')}>
   <div class="ct-inner" aria-hidden="true">
     <div class="ct-lane ct-axis">
       <span></span>
@@ -56,7 +59,7 @@ const years = Array.from({ length: endYear - START_YEAR + 1 }, (_, i) => START_Y
     </div>
     {groups.map((group) => (
       <div class={`ct-lane ct-${group.id}`}>
-        <span class="ct-name">{t(lang, group.title, group.titleFr)}</span>
+        <span class="ct-name">{t(lang, group.title, group.titleFr, group.titleJa)}</span>
         <div class="ct-track">
           {years.map((y) => <span class="ct-grid" style={`left:${pct((y - START_YEAR) * 12)}`}></span>)}
           {group.items.flatMap((item) => bars(item, group.id)).map((b) => (

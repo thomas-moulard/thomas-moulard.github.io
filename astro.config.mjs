@@ -7,9 +7,9 @@ export default defineConfig({
   // Keep source whitespace so inline tags like <strong> keep their spaces.
   compressHTML: false,
   integrations: [
-    // The home page also exists in French at /fr/ (src/i18n.ts): list both
-    // versions with hreflang links in the sitemap.
-    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } } }),
+    // The home page also exists in French (/fr/) and Japanese (/ja/), see
+    // src/i18n.ts: list all versions with hreflang links in the sitemap.
+    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr', ja: 'ja' } } }),
   ],
   // Video and slide thumbnails are downloaded at build time and served from
   // this site (src/components/ClickToLoad.astro).
