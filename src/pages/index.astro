@@ -38,6 +38,7 @@ import { featuredPapers } from '../data/featured-papers';
       <li><a href="#about">About</a></li>
       <li><a href="#timeline">Timeline</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#open-source">Open source</a></li>
       <li><a href="#talks">Talks</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#more">Media and languages</a></li>
@@ -114,7 +115,7 @@ import { featuredPapers } from '../data/featured-papers';
           </div>
         </li>
 
-        <li>
+        <li id="aws">
           <p class="when"><time datetime="2018-11">Nov 2018</time> – <time datetime="2022-08">Aug 2022</time></p>
           <div>
             <h3>Senior Software Engineer</h3>
@@ -259,6 +260,71 @@ import { featuredPapers } from '../data/featured-papers';
           <a href="https://www.lrde.epita.fr/"><abbr title="Laboratoire de Recherche et Développement de l'EPITA">LRDE</abbr></a>.</li>
         <li>2001–2007: President of the Games Creators Network, a French
           non-profit for amateur game developers.</li>
+      </ul>
+    </section>
+
+    <section id="open-source" aria-labelledby="open-source-title">
+      <h2 id="open-source-title">Open source</h2>
+      <p>I have worked in the open since my PhD, first on research software
+        for humanoid robots, then on ROS&nbsp;2 at AWS. Counts are from
+        <a href="https://github.com/thomas-moulard">GitHub</a> as of December 2026.</p>
+      <ul class="refs">
+        <li>
+          <cite>ROS&nbsp;2</cite>
+          <span class="venue">2018–2022.
+            <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aros-tooling%20org%3Aros2%20is%3Apr%20is%3Amerged&type=pullrequests">235 merged pull requests</a>
+            and <a href="https://github.com/search?q=reviewed-by%3Athomas-moulard%20org%3Aros-tooling%20org%3Aros2%20is%3Apr%20-author%3Athomas-moulard&type=pullrequests">379 reviews</a>
+            in ros-tooling and ros2. Started the ROS&nbsp;2 Tooling Working Group.
+            <a href="#aws">Details under AWS</a>.</span>
+          <span class="ref-links repos">
+            <a href="https://github.com/ros-tooling/action-ros-ci">action-ros-ci</a>
+            <a href="https://github.com/ros-tooling/setup-ros">setup-ros</a>
+            <a href="https://github.com/ros-tooling/launch_ros_sandbox">launch_ros_sandbox</a>
+            <a href="https://github.com/ros-tooling/cross_compile">cross_compile</a>
+            <a href="https://github.com/ros-tooling/action-ros-lint">action-ros-lint</a>
+            <a href="https://github.com/ros2/rosbag2">rosbag2</a>
+            <a href="https://github.com/ros2/rcutils">rcutils</a>
+          </span>
+        </li>
+        <li>
+          <cite>ROS</cite>
+          <span class="venue">2010–2014. URDF parser, console_bridge,
+            ViSP wrapper and package releases;
+            <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aros&type=commits">61 commits</a>
+            in the ros organization and
+            <a href="https://github.com/search?q=author%3Athomas-moulard%20repo%3Alagadic/vision_visp&type=commits">309 in vision_visp</a>, which I maintained.</span>
+          <span class="ref-links repos">
+            <a href="https://github.com/ros/urdfdom">urdfdom</a>
+            <a href="https://github.com/ros/console_bridge">console_bridge</a>
+            <a href="https://github.com/ros/rosdistro">rosdistro</a>
+            <a href="https://github.com/lagadic/vision_visp">vision_visp</a>
+          </span>
+        </li>
+        <li>
+          <cite>RobOptim</cite>
+          <span class="venue">2009–2016. Numerical optimization framework for
+            robotics; main developer,
+            <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Aroboptim&type=commits">about 1,900 commits</a>.</span>
+          <span class="ref-links repos">
+            <a href="https://github.com/roboptim/roboptim-core">roboptim-core</a>
+            <a href="https://github.com/roboptim/roboptim-trajectory">roboptim-trajectory</a>
+            <a href="https://github.com/roboptim/roboptim-retargeting">roboptim-retargeting</a>
+          </span>
+        </li>
+        <li>
+          <cite>Humanoid robot control (Stack of Tasks, JRL, LAAS)</cite>
+          <span class="venue">2009–2014. Control, walking and build tooling
+            for the HRP-2 humanoid robot; about 2,200 commits across
+            <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Astack-of-tasks&type=commits">stack-of-tasks</a>,
+            <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Ajrl-umi3218&type=commits">jrl-umi3218</a> and
+            <a href="https://github.com/search?q=author%3Athomas-moulard%20org%3Alaas&type=commits">laas</a>.</span>
+          <span class="ref-links repos">
+            <a href="https://github.com/stack-of-tasks/dynamic-graph">dynamic-graph</a>
+            <a href="https://github.com/stack-of-tasks/sot-core">sot-core</a>
+            <a href="https://github.com/stack-of-tasks/dynamic_graph_bridge">dynamic_graph_bridge</a>
+            <a href="https://github.com/jrl-umi3218/jrl-cmakemodules">jrl-cmakemodules</a>
+          </span>
+        </li>
       </ul>
     </section>
 

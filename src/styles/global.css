@@ -337,7 +337,8 @@ main > section:first-child h2 { margin-top: 2rem; }
 .refs cite { font-style: normal; font-weight: 600; }
 .refs .authors,
 .refs .venue { display: block; color: var(--muted); font-size: 0.95rem; }
-.ref-links { display: flex; gap: 0.5rem; margin-top: 0.35rem; }
+.ref-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.35rem; }
+.ref-links.repos a { text-transform: none; letter-spacing: 0; }
 .ref-links a,
 .tag {
   font-family: var(--font-mono);
