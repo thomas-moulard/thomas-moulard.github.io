@@ -1,0 +1,245 @@
+---
+// Christmas Easter eggs. Everything here is created in the visitor's browser,
+// and only while their own clock says December: the built pages carry no
+// festive markup, so a build from any month behaves the same, nothing shows
+// from January to November, and it all returns by itself next December.
+//
+// 1. A greeting in the browser console.
+// 2. Snowfall for a few seconds after typing "noel" or tapping the portrait
+//    five times.
+// 3. A small robot in a Santa hat that walks the last stretch of the career
+//    timeline, then stands at the present day. Tap it and it hops.
+//
+// All of it is decorative: hidden from assistive technology, not focusable,
+// absent from print (and so from the CV PDF), and still when the visitor asks
+// for reduced motion (no snowfall, the robot just stands).
+---
+<script>
+  const SEASON_MONTH = 11; // December, on the visitor's clock (months count from 0).
+  const inSeason = () => new Date().getMonth() === SEASON_MONTH;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function greet() {
+    console.log(
+      [
+        '       *',
+        '      /.\\',
+        '     /o..\\',
+        '     /..o\\',
+        '    /.o..o\\',
+        '    /...o.\\',
+        '   /..o....\\',
+        '   ^^^[_]^^^',
+        '',
+        'Merry Christmas, Joyeux Noël, メリークリスマス',
+      ].join('\n'),
+    );
+  }
+
+  // --- Snowfall ---------------------------------------------------------
+  let snowing = false;
+  function snow() {
+    if (snowing || !inSeason() || reduceMotion.matches) return;
+    snowing = true;
+    const sky = document.createElement('div');
+    sky.className = 'xmas-snow';
+    sky.setAttribute('aria-hidden', 'true');
+    let longest = 0;
+    for (let i = 0; i < 40; i++) {
+      const flake = document.createElement('span');
+      const size = 3 + Math.random() * 5;
+      const fall = 4.5 + Math.random() * 3.5;
+      const delay = Math.random() * 2.5;
+      longest = Math.max(longest, fall + delay);
+      flake.style.cssText =
+        `left:${(Math.random() * 100).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;` +
+        `opacity:${(0.55 + Math.random() * 0.45).toFixed(2)};` +
+        `--drift:${(Math.random() * 16 - 8).toFixed(1)}vw;` +
+        `animation-duration:${fall.toFixed(2)}s;animation-delay:${delay.toFixed(2)}s`;
+      sky.append(flake);
+    }
+    document.body.append(sky);
+    setTimeout(() => { sky.remove(); snowing = false; }, longest * 1000 + 200);
+  }
+
+  function listenForSnow() {
+    // Keyboard: the last four letters typed spell "noel" (or "noël").
+    let typed = '';
+    addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+      typed = (typed + e.key.toLowerCase().replace('ë', 'e')).slice(-4);
+      if (typed === 'noel') { typed = ''; snow(); }
+    });
+    // Touch: five quick taps on the portrait.
+    const portrait = document.querySelector('.site-header:not(.compact) .avatar');
+    let taps = 0;
+    let last = 0;
+    portrait?.addEventListener('click', () => {
+      const now = Date.now();
+      taps = now - last < 700 ? taps + 1 : 1;
+      last = now;
+      if (taps >= 5) { taps = 0; snow(); }
+    });
+  }
+
+  // --- Robot ------------------------------------------------------------
+  // An original little box robot; not modeled on any real robot or character.
+  const ROBOT = `
+<svg class="xmas-bot" viewBox="0 0 24 32" width="21" height="28" focusable="false">
+  <g class="xmas-leg xmas-leg-a"><rect x="7.5" y="23" width="3.4" height="7" rx="1.2"/><rect x="6.5" y="28.6" width="5.6" height="2.6" rx="1.2"/></g>
+  <g class="xmas-leg xmas-leg-b"><rect x="13.1" y="23" width="3.4" height="7" rx="1.2"/><rect x="12.1" y="28.6" width="5.6" height="2.6" rx="1.2"/></g>
+  <rect class="xmas-arm xmas-arm-a" x="3.2" y="16.5" width="2.8" height="6.5" rx="1.4"/>
+  <rect class="xmas-arm xmas-arm-b" x="18" y="16.5" width="2.8" height="6.5" rx="1.4"/>
+  <rect class="xmas-body" x="6" y="15.5" width="12" height="9" rx="2.2"/>
+  <circle class="xmas-light" cx="12" cy="19.6" r="1.5"/>
+  <rect class="xmas-body" x="4.5" y="6.5" width="15" height="9.5" rx="3"/>
+  <rect class="xmas-face" x="6.6" y="8.6" width="10.8" height="5.2" rx="2"/>
+  <circle class="xmas-eye" cx="10.2" cy="11.2" r="1.15"/>
+  <circle class="xmas-eye" cx="14.6" cy="11.2" r="1.15"/>
+  <path class="xmas-hat" d="M5.2 6.6 C6.5 1.6 12.5 -0.4 17.6 2.6 C19.6 3.8 20.4 5.6 20.6 7.4 L18.4 6.6 Z"/>
+  <rect class="xmas-trim" x="3.8" y="5.2" width="16.4" height="2.8" rx="1.4"/>
+  <circle class="xmas-trim" cx="20.6" cy="8.2" r="1.7"/>
+</svg>`;
+
+  function addRobot() {
+    const chart = document.querySelector<HTMLElement>('.ct');
+    const inner = chart?.querySelector<HTMLElement>('.ct-inner');
+    if (!chart || !inner) return;
+    const lane = document.createElement('div');
+    lane.className = 'xmas-lane';
+    lane.innerHTML = `<div class="xmas-walk">${ROBOT}</div>`;
+    const walk = lane.firstElementChild as HTMLElement;
+    const bot = walk.firstElementChild as SVGElement;
+    chart.classList.add('xmas-on');
+    inner.append(lane);
+
+    bot.addEventListener('click', () => {
+      if (reduceMotion.matches) return;
+      bot.classList.remove('xmas-hop');
+      void bot.getBoundingClientRect(); // restart the animation
+      bot.classList.add('xmas-hop');
+    });
+    bot.addEventListener('animationend', (e) => {
+      if ((e as AnimationEvent).animationName === 'xmas-hop') bot.classList.remove('xmas-hop');
+    });
+
+    if (reduceMotion.matches) return; // stands at the present day
+    // Walk once, when the visitor reaches the timeline. The walk lasts five
+    // seconds and never repeats by itself (WCAG 2.2.2).
+    walk.classList.add('xmas-waiting');
+    walk.addEventListener('animationend', (e) => {
+      if (e.animationName === 'xmas-walk') walk.classList.remove('xmas-walking');
+    });
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      walk.classList.replace('xmas-waiting', 'xmas-walking');
+    }, { threshold: 1 }).observe(bot);
+  }
+
+  if (inSeason()) {
+    greet();
+    listenForSnow();
+    addRobot();
+  }
+</script>
+
+<style is:global>
+  /* No double-tap zoom while tapping the portrait. */
+  .avatar { touch-action: manipulation; }
+
+  /* --- Snowfall --- */
+  .xmas-snow {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .xmas-snow span {
+    position: absolute;
+    top: -12px;
+    border-radius: 50%;
+    /* White would vanish on the light background: a soft icy blue there. */
+    background: #9cc7dc;
+    box-shadow: 0 0 2px #9cc7dc;
+    animation: xmas-fall linear both;
+  }
+  @media (prefers-color-scheme: dark) {
+    .xmas-snow span { background: #fff; box-shadow: 0 0 4px rgb(255 255 255 / 0.5); }
+  }
+  @keyframes xmas-fall {
+    to { transform: translate(var(--drift), calc(100vh + 24px)); }
+  }
+
+  /* --- Robot ---
+     It walks in a strip just under the chart. The strip is taken out of the
+     space below the chart (padding and an equal negative margin), so adding
+     it moves nothing on the page. */
+  div.ct.xmas-on { padding-bottom: 2rem; margin-bottom: -2rem; }
+  .ct.xmas-on .ct-inner { position: relative; }
+  .xmas-lane {
+    position: absolute;
+    top: 100%;
+    left: 8.5rem; /* the lane-name column and its gap */
+    right: 0;
+    height: 2rem;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .xmas-walk {
+    position: absolute;
+    right: 0.15rem;
+    bottom: 0;
+    line-height: 0;
+  }
+  .xmas-walk.xmas-waiting { transform: translateX(-14rem); }
+  .xmas-walk.xmas-walking { animation: xmas-walk 5s linear both; }
+  @keyframes xmas-walk {
+    from { transform: translateX(-14rem); }
+    to { transform: none; }
+  }
+
+  .xmas-bot { display: block; overflow: visible; pointer-events: auto; }
+  .xmas-body, .xmas-arm, .xmas-leg { fill: #7d8a88; }
+  .xmas-face { fill: #1b2422; }
+  .xmas-eye, .xmas-light { fill: #5eead4; }
+  .xmas-hat { fill: #c81e2e; }
+  .xmas-trim { fill: #fff; stroke: #c3ccca; stroke-width: 0.6; }
+  @media (prefers-color-scheme: dark) {
+    .xmas-body, .xmas-arm, .xmas-leg { fill: #a3b0ad; }
+    .xmas-face { fill: #0f1312; }
+    .xmas-hat { fill: #e23a48; }
+    .xmas-trim { stroke: none; }
+  }
+
+  .xmas-leg, .xmas-arm { transform-box: fill-box; transform-origin: 50% 0; }
+  .xmas-walking .xmas-bot { animation: xmas-bob 0.5s ease-in-out infinite; }
+  .xmas-walking .xmas-leg-a, .xmas-walking .xmas-arm-b { animation: xmas-swing 0.5s ease-in-out infinite alternate; }
+  .xmas-walking .xmas-leg-b, .xmas-walking .xmas-arm-a { animation: xmas-swing 0.5s ease-in-out infinite alternate-reverse; }
+  @keyframes xmas-swing {
+    from { transform: rotate(-24deg); }
+    to { transform: rotate(24deg); }
+  }
+  @keyframes xmas-bob {
+    50% { transform: translateY(-1px); }
+  }
+  .xmas-bot.xmas-hop { animation: xmas-hop 0.45s ease-out; }
+  @keyframes xmas-hop {
+    40% { transform: translateY(-7px); }
+    70% { transform: translateY(0); }
+    85% { transform: translateY(-2px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-snow { display: none; }
+    .xmas-walk, .xmas-bot, .xmas-leg, .xmas-arm { animation: none !important; transform: none !important; }
+  }
+  @media print {
+    .xmas-snow, .xmas-lane { display: none; }
+    div.ct.xmas-on { padding-bottom: 0; margin-bottom: 0; }
+  }
+  @media (forced-colors: active) {
+    .xmas-snow span { background: CanvasText; box-shadow: none; }
+  }
+</style>

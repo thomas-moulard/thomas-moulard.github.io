@@ -10,6 +10,7 @@ import {
   SITE_TITLE, SITE_ROLE, SITE_ROLE_FR, SITE_ROLE_JA, SITE_DESCRIPTION, SITE_DESCRIPTION_FR, SITE_DESCRIPTION_JA, OG_IMAGE,
   GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION, GA_MEASUREMENT_ID,
 } from '../consts';
+import Festive from '../components/Festive.astro';
 import { getPosts } from '../posts';
 import { HOME, LANGS, LANG_NAME, NAME, OG_LOCALE, langOf, t, type Lang } from '../i18n';
 
@@ -291,5 +292,6 @@ try { if (localStorage.getItem('analytics-consent') === 'granted') window.loadAn
       </script>
     </>
   )}
+  <Festive />
 </body>
 </html>
